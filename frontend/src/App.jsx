@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import Emergency from './components/emergency.jsx';
 import Navbar from "./components/navbar.jsx";
+import logo from "./assets/LifeTrack_logo.png";
+import Patient from "./components/Patient Pages/lifeline.jsx";
 
 // Inline SVGs for clean, robust icon rendering
 const EyeIcon = () => (
@@ -58,6 +60,7 @@ export default function App() {
   const [showPassword, setShowPassword] = useState(false);
   const [showEmergency, setShowEmergency] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPatient, setShowPatient] = useState(false);
 
   // State for popups & feedback
   const [toast, setToast] = useState(null);
@@ -156,6 +159,8 @@ export default function App() {
 
       setUserSession(mockUser);
       showToast(`Welcome back, ${mockUser.name}! Logged in successfully.`, "success");
+      // After successful login, show patient view
+      setShowPatient(true);
     }, 1000);
   };
 
@@ -211,6 +216,14 @@ export default function App() {
     );
   }
 
+  if (showPatient) {
+    return (
+      <div className="app-container">
+        <Patient />
+      </div>
+    );
+  }
+
   return (
     <div className="app-container">
       {/* Toast Notification Banner */}
@@ -221,12 +234,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Header Navigation */}
-      <header className="topbar" style={{ padding: "16px 28px" }}>
-        <div className="brand" style={{ cursor: 'pointer' }}>
-          <Navbar />
-        </div>
-      </header>
 
       {/* Main Content Body */}
       <>
@@ -237,7 +244,7 @@ export default function App() {
           {userSession ? (
             /* Authenticated Dashboard View */
             <div className="dashboard-container">
-              <div className="dashboard-header">
+              {/* <div className="dashboard-header">
                 <div className="dashboard-user-badge">
                   <div className="dashboard-avatar">
                     {userSession.name.charAt(0)}
@@ -254,7 +261,7 @@ export default function App() {
                 <button className="signout-btn" onClick={() => setUserSession(null)}>
                   Sign Out
                 </button>
-              </div>
+              </div> */}
 
               {/* <div className="dashboard-grid">
                 <div className="dashboard-card">
@@ -289,7 +296,10 @@ export default function App() {
             <div className="login-card">
               {/* Top Dot Graphic */}
               <div className="avatar-badge">
-                <span className="avatar-dot"></span>
+                <span className="avatar-dot">
+                  <img src={logo} alt="Logo" />
+                </span>
+
               </div>
 
               {/* Main Title & Subtitle */}

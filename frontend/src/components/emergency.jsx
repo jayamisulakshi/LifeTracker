@@ -8,7 +8,7 @@ export default function Emergency({ onBack }) {
         <>
             <header className="topbar" style={{ padding: "16px 28px" }}>
                 <div className="brand" style={{ cursor: 'pointer' }}>
-                    <Navbar />
+                    {/* <Navbar /> */}
                 </div>
             </header>
             <div className="emrg-back">

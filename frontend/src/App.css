@@ -175,21 +175,23 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--accent-soft);
-  border: 1.5px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
 }
 
-.avatar-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 3px rgba(74, 147, 160, 0.15);
+.avatar-dot img {
+  object-fit: cover;
+  width: 130px;
+  height: 130px;
+  border-radius: 15%;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
 }
+
+
 
 /* Headings */
 .card-title {
