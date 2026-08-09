@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
-import logo from './assets/LifeTrack_logo.png';
+import Emergency from './components/emergency.jsx';
+import Navbar from "./components/navbar.jsx";
 
 // Inline SVGs for clean, robust icon rendering
 const EyeIcon = () => (
@@ -55,6 +56,7 @@ export default function App() {
   const [password, setPassword] = useState("••••••••••••");
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [showEmergency, setShowEmergency] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // State for popups & feedback
@@ -201,6 +203,14 @@ export default function App() {
     }, 800);
   };
 
+  if (showEmergency) {
+    return (
+      <div className="app-container">
+        <Emergency onBack={() => setShowEmergency(false)} />
+      </div>
+    );
+  }
+
   return (
     <div className="app-container">
       {/* Toast Notification Banner */}
@@ -212,41 +222,17 @@ export default function App() {
       )}
 
       {/* Top Header Navigation */}
-      <header className="topbar">
-        <div className="brand" onClick={() => setUserSession(null)} style={{ cursor: 'pointer' }}>
-          <div className="brand-mark">
-            <img src={logo} alt="LifeTrack Logo" />
-          </div>
-          <div>
-            <div className="brand-name">LifeTrack</div>
-            <div className="brand-tag">HACKELITE 3.0 PROTOTYPE</div>
-          </div>
+      <header className="topbar" style={{ padding: "16px 28px" }}>
+        <div className="brand" style={{ cursor: 'pointer' }}>
+          <Navbar />
         </div>
-
-        {/* <nav className="role-nav">
-          {roles.map((r) => (
-            <button
-              key={r.id}
-              className={`role-btn ${activeRole === r.id ? "active" : ""}`}
-              onClick={() => setActiveRole(r.id)}
-            >
-              {r.label}
-            </button>
-          ))}
-        </nav> */}
       </header>
 
       {/* Main Content Body */}
       <>
-        <div className="emergency">
-          <div class="emg-wrap">
-            <div class="emg-card">
-              <div class="emg-top">
-                <button type="button" className="emrg-btn" onClick={() => setShowMapModal(true)} >View Live Emergency Location</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button className="emergency-pill" onClick={() => setShowEmergency(true)}>
+          <span className="ep-dot"></span> Emergency View
+        </button>
         <div className="main-content">
           {userSession ? (
             /* Authenticated Dashboard View */
