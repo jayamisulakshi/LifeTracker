@@ -14,6 +14,8 @@
   --alert: #B8433A;
   --alert-soft: #F4DAD3;
   --line: #CFE4E9;
+  --emerge: #d51c1c;
+  --emerg-dark: #c41c1c;
   --radius-lg: 24px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -161,6 +163,7 @@
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -388,6 +391,45 @@
   cursor: not-allowed;
 }
 
+/* emergency button */
+
+.emrg-btn {
+  width: 20%;
+  height: 48px;
+  margin: auto;
+  background: #fde4e4;
+  color: var(--emerge);
+  border: 3px solid var(--emerge);
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(224, 93, 93, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+}
+
+.emrg-btn:hover:not(:disabled) {
+  background: var(--emerg-dark);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+  color: #FFFFFF;
+}
+
+.emrg-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.emrg-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* Divider */
 .divider {
   display: flex;
@@ -479,8 +521,13 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .modal-card {
@@ -496,8 +543,15 @@
 }
 
 @keyframes popUp {
-  from { opacity: 0; transform: scale(0.95) translateY(10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .modal-header {
@@ -553,8 +607,15 @@
 }
 
 @keyframes slideInRight {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 .toast-success {
@@ -675,7 +736,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Responsive queries */
@@ -685,7 +748,7 @@
     flex-direction: column;
     gap: 16px;
   }
-  
+
   .login-card {
     padding: 32px 24px;
     border-radius: 20px;

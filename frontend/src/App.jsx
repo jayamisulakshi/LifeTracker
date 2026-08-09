@@ -223,7 +223,7 @@ export default function App() {
           </div>
         </div>
 
-        <nav className="role-nav">
+        {/* <nav className="role-nav">
           {roles.map((r) => (
             <button
               key={r.id}
@@ -233,198 +233,210 @@ export default function App() {
               {r.label}
             </button>
           ))}
-        </nav>
+        </nav> */}
       </header>
 
       {/* Main Content Body */}
-      <main className="main-content">
-        {userSession ? (
-          /* Authenticated Dashboard View */
-          <div className="dashboard-container">
-            <div className="dashboard-header">
-              <div className="dashboard-user-badge">
-                <div className="dashboard-avatar">
-                  {userSession.name.charAt(0)}
-                </div>
-                <div>
-                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', margin: 0 }}>
-                    {userSession.name}
-                  </h2>
-                  <div style={{ fontSize: '13px', color: 'var(--ink-soft)' }}>
-                    Role: <strong style={{ color: 'var(--primary-dark)', textTransform: 'capitalize' }}>{userSession.role}</strong> | ID: <span className="mono">{userSession.id}</span>
+      <>
+        <div className="emergency">
+          <div class="emg-wrap">
+            <div class="emg-card">
+              <div class="emg-top">
+                <button type="button" className="emrg-btn" onClick={() => setShowMapModal(true)} >View Live Emergency Location</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="main-content">
+          {userSession ? (
+            /* Authenticated Dashboard View */
+            <div className="dashboard-container">
+              <div className="dashboard-header">
+                <div className="dashboard-user-badge">
+                  <div className="dashboard-avatar">
+                    {userSession.name.charAt(0)}
+                  </div>
+                  <div>
+                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', margin: 0 }}>
+                      {userSession.name}
+                    </h2>
+                    <div style={{ fontSize: '13px', color: 'var(--ink-soft)' }}>
+                      Role: <strong style={{ color: 'var(--primary-dark)', textTransform: 'capitalize' }}>{userSession.role}</strong> | ID: <span className="mono">{userSession.id}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <button className="signout-btn" onClick={() => setUserSession(null)}>
-                Sign Out
-              </button>
-            </div>
-
-            {/* <div className="dashboard-grid">
-              <div className="dashboard-card">
-                <div className="dashboard-card-title">National Health ID</div>
-                <div className="dashboard-card-value mono">{userSession.id}</div>
-              </div>
-              <div className="dashboard-card">
-                <div className="dashboard-card-title">Blood Group</div>
-                <div className="dashboard-card-value">{userSession.bloodGroup}</div>
-              </div>
-              <div className="dashboard-card">
-                <div className="dashboard-card-title">Known Allergies</div>
-                <div className="dashboard-card-value" style={{ fontSize: '16px', color: 'var(--alert)' }}>
-                  {userSession.allergies}
-                </div>
-              </div>
-              <div className="dashboard-card">
-                <div className="dashboard-card-title">Last Clinical Sync</div>
-                <div className="dashboard-card-value">{userSession.lastCheckup}</div>
-              </div>
-            </div> */}
-
-            {/* <div style={{ marginTop: '28px', padding: '20px', background: '#F8FCFD', borderRadius: '14px', border: '1px solid var(--line)' }}>
-              <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>Clinical Access Status</h3>
-              <p style={{ fontSize: '14px', color: 'var(--ink-soft)', margin: 0 }}>
-                You are currently authenticated in the <strong>LifeTrack Hospital Network</strong>. Your electronic medical records (EMR), prescription history, and emergency contact details are active and synchronized.
-              </p>
-            </div> */}
-          </div>
-        ) : (
-          /* Login Card Form */
-          <div className="login-card">
-            {/* Top Dot Graphic */}
-            <div className="avatar-badge">
-              <span className="avatar-dot"></span>
-            </div>
-
-            {/* Main Title & Subtitle */}
-            <h1 className="card-title">
-              Welcome <span className="highlight">back</span>
-            </h1>
-            <p className="card-subtitle">{currentConfig.subtitle}</p>
-
-            {/* Emergency Notice Banner */}
-            {activeRole === "emergency" && (
-              <div className="emergency-banner">
-                <ShieldAlertIcon />
-                <span>Authorized ER Triage Mode - Priority Bypass Active</span>
-              </div>
-            )}
-
-            {/* Auth Form */}
-            <form className="auth-form" onSubmit={handleSubmit}>
-              {/* Health ID Field */}
-              <div className="form-group">
-                <label className="form-label">{currentConfig.label}</label>
-                <div className="input-wrapper">
-                  <input
-                    type="text"
-                    className="form-input mono-input"
-                    value={healthId}
-                    onChange={(e) => setHealthId(e.target.value)}
-                    placeholder={currentConfig.placeholder}
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Password Field */}
-              <div className="form-group">
-                <label className="form-label">PASSWORD</label>
-                <div className="input-wrapper">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    className="form-input"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter password"
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="toggle-password-btn"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label="Toggle password visibility"
-                  >
-                    {showPassword ? (
-                      <>
-                        <EyeOffIcon /> Hide
-                      </>
-                    ) : (
-                      <>
-                        <EyeIcon /> Show
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Form Options: Remember Me & Forgot Password */}
-              <div className="form-options">
-                <label className="remember-label">
-                  <input
-                    type="checkbox"
-                    className="remember-checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                  />
-                  <span>Remember me</span>
-                </label>
-
-                <button
-                  type="button"
-                  className="forgot-btn"
-                  onClick={() => setModalType("forgot")}
-                >
-                  Forgot password?
+                <button className="signout-btn" onClick={() => setUserSession(null)}>
+                  Sign Out
                 </button>
               </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="submit-btn"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  <>
-                    <span className="spinner"></span>
-                    <span>Authenticating...</span>
-                  </>
-                ) : (
-                  <span>Log in</span>
-                )}
-              </button>
-            </form>
+              {/* <div className="dashboard-grid">
+                <div className="dashboard-card">
+                  <div className="dashboard-card-title">National Health ID</div>
+                  <div className="dashboard-card-value mono">{userSession.id}</div>
+                </div>
+                <div className="dashboard-card">
+                  <div className="dashboard-card-title">Blood Group</div>
+                  <div className="dashboard-card-value">{userSession.bloodGroup}</div>
+                </div>
+                <div className="dashboard-card">
+                  <div className="dashboard-card-title">Known Allergies</div>
+                  <div className="dashboard-card-value" style={{ fontSize: '16px', color: 'var(--alert)' }}>
+                    {userSession.allergies}
+                  </div>
+                </div>
+                <div className="dashboard-card">
+                  <div className="dashboard-card-title">Last Clinical Sync</div>
+                  <div className="dashboard-card-value">{userSession.lastCheckup}</div>
+                </div>
+              </div> */}
 
-            {/* Divider */}
-            <div className="divider">
-              <span className="divider-text">OR</span>
+              {/* <div style={{ marginTop: '28px', padding: '20px', background: '#F8FCFD', borderRadius: '14px', border: '1px solid var(--line)' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>Clinical Access Status</h3>
+                <p style={{ fontSize: '14px', color: 'var(--ink-soft)', margin: 0 }}>
+                  You are currently authenticated in the <strong>LifeTrack Hospital Network</strong>. Your electronic medical records (EMR), prescription history, and emergency contact details are active and synchronized.
+                </p>
+              </div> */}
             </div>
+          ) : (
+            /* Login Card Form */
+            <div className="login-card">
+              {/* Top Dot Graphic */}
+              <div className="avatar-badge">
+                <span className="avatar-dot"></span>
+              </div>
 
-            {/* Google Sign-in Button */}
-            <button
-              type="button"
-              className="google-btn"
-              onClick={() => setModalType("google")}
-            >
-              <GoogleIcon />
-              <span>Sign in with Google</span>
-            </button>
+              {/* Main Title & Subtitle */}
+              <h1 className="card-title">
+                Welcome <span className="highlight">back</span>
+              </h1>
+              <p className="card-subtitle">{currentConfig.subtitle}</p>
 
-            {/* Sign Up Prompt Footer */}
-            <div className="signup-prompt">
-              Don't have an account?
+              {/* Emergency Notice Banner */}
+              {activeRole === "emergency" && (
+                <div className="emergency-banner">
+                  <ShieldAlertIcon />
+                  <span>Authorized ER Triage Mode - Priority Bypass Active</span>
+                </div>
+              )}
+
+              {/* Auth Form */}
+              <form className="auth-form" onSubmit={handleSubmit}>
+                {/* Health ID Field */}
+                <div className="form-group">
+                  <label className="form-label">{currentConfig.label}</label>
+                  <div className="input-wrapper">
+                    <input
+                      type="text"
+                      className="form-input mono-input"
+                      value={healthId}
+                      onChange={(e) => setHealthId(e.target.value)}
+                      placeholder={currentConfig.placeholder}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Password Field */}
+                <div className="form-group">
+                  <label className="form-label">PASSWORD</label>
+                  <div className="input-wrapper">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      className="form-input"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter password"
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="toggle-password-btn"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPassword ? (
+                        <>
+                          <EyeOffIcon /> Hide
+                        </>
+                      ) : (
+                        <>
+                          <EyeIcon /> Show
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Form Options: Remember Me & Forgot Password */}
+                <div className="form-options">
+                  <label className="remember-label">
+                    <input
+                      type="checkbox"
+                      className="remember-checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
+                    <span>Remember me</span>
+                  </label>
+
+                  <button
+                    type="button"
+                    className="forgot-btn"
+                    onClick={() => setModalType("forgot")}
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <span className="spinner"></span>
+                      <span>Authenticating...</span>
+                    </>
+                  ) : (
+                    <span>Log in</span>
+                  )}
+                </button>
+              </form>
+
+              {/* Divider */}
+              <div className="divider">
+                <span className="divider-text">OR</span>
+              </div>
+
+              {/* Google Sign-in Button */}
               <button
                 type="button"
-                className="signup-link-btn"
-                onClick={() => setModalType("signup")}
+                className="google-btn"
+                onClick={() => setModalType("google")}
               >
-                Sign up
+                <GoogleIcon />
+                <span>Sign in with Google</span>
               </button>
+
+              {/* Sign Up Prompt Footer */}
+              <div className="signup-prompt">
+                Don't have an account?
+                <button
+                  type="button"
+                  className="signup-link-btn"
+                  onClick={() => setModalType("signup")}
+                >
+                  Sign up
+                </button>
+              </div>
             </div>
-          </div>
-        )}
-      </main>
+          )}
+        </div>
+
+      </>
 
       {/* Modal Dialogs */}
       {modalType && (
