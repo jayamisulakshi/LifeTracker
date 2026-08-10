@@ -1,0 +1,59 @@
+.section-title {
+    background-color: var(--surface);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.lifeline-hero {
+    width: 100%;
+    height: auto;
+}
+
+.life-event {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 0 10px var(--line);
+    margin-bottom: 10px;
+    padding: 20px;
+}
+
+.life-event:hover {
+    background-color: var(--primary-tint);
+    cursor: pointer;
+}
+
+.year {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.event {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.description {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.btn {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn button {
+    background-color: var(--primary);
+    color: var(--surface);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}

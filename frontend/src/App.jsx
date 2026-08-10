@@ -4,6 +4,7 @@ import Emergency from './components/emergency.jsx';
 import Navbar from "./components/navbar.jsx";
 import logo from "./assets/LifeTrack_logo.png";
 import Patient from "./components/Patient Pages/lifeline.jsx";
+import Landing from "./components/Landing.jsx";
 
 // Inline SVGs for clean, robust icon rendering
 const EyeIcon = () => (
@@ -53,6 +54,7 @@ const roles = [
 ];
 
 export default function App() {
+  const [viewMode, setViewMode] = useState("landing"); // 'landing' | 'login'
   const [activeRole, setActiveRole] = useState("patient");
   const [healthId, setHealthId] = useState("LK-HLT-1958-004821");
   const [password, setPassword] = useState("••••••••••••");
@@ -205,6 +207,7 @@ export default function App() {
       };
       setUserSession(googleUser);
       showToast(`Signed in via Google as ${email}`, "success");
+      setShowPatient(true);
     }, 800);
   };
 
@@ -224,6 +227,17 @@ export default function App() {
     );
   }
 
+  if (viewMode === "landing") {
+    return (
+      <div className="app-container">
+        <Landing
+          onOpenLogin={() => setViewMode("login")}
+          onOpenEmergency={() => setShowEmergency(true)}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="app-container">
       {/* Toast Notification Banner */}
@@ -234,62 +248,35 @@ export default function App() {
         </div>
       )}
 
+      {/* Navigation Header when in Login View */}
+      <div style={{ padding: '16px 28px', background: '#FFFFFF', borderBottom: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <button
+          onClick={() => setViewMode("landing")}
+          style={{
+            border: 'none',
+            background: 'var(--primary-tint)',
+            color: 'var(--primary-dark)',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            fontSize: '13.5px'
+          }}
+        >
+          ← Back to MediCare Home
+        </button>
+
+        <button className="emergency-pill" onClick={() => setShowEmergency(true)} style={{ margin: 0 }}>
+          <span className="ep-dot"></span> Emergency View
+        </button>
+      </div>
 
       {/* Main Content Body */}
       <>
-        <button className="emergency-pill" onClick={() => setShowEmergency(true)}>
-          <span className="ep-dot"></span> Emergency View
-        </button>
         <div className="main-content">
           {userSession ? (
             /* Authenticated Dashboard View */
             <div className="dashboard-container">
-              {/* <div className="dashboard-header">
-                <div className="dashboard-user-badge">
-                  <div className="dashboard-avatar">
-                    {userSession.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '24px', margin: 0 }}>
-                      {userSession.name}
-                    </h2>
-                    <div style={{ fontSize: '13px', color: 'var(--ink-soft)' }}>
-                      Role: <strong style={{ color: 'var(--primary-dark)', textTransform: 'capitalize' }}>{userSession.role}</strong> | ID: <span className="mono">{userSession.id}</span>
-                    </div>
-                  </div>
-                </div>
-                <button className="signout-btn" onClick={() => setUserSession(null)}>
-                  Sign Out
-                </button>
-              </div> */}
-
-              {/* <div className="dashboard-grid">
-                <div className="dashboard-card">
-                  <div className="dashboard-card-title">National Health ID</div>
-                  <div className="dashboard-card-value mono">{userSession.id}</div>
-                </div>
-                <div className="dashboard-card">
-                  <div className="dashboard-card-title">Blood Group</div>
-                  <div className="dashboard-card-value">{userSession.bloodGroup}</div>
-                </div>
-                <div className="dashboard-card">
-                  <div className="dashboard-card-title">Known Allergies</div>
-                  <div className="dashboard-card-value" style={{ fontSize: '16px', color: 'var(--alert)' }}>
-                    {userSession.allergies}
-                  </div>
-                </div>
-                <div className="dashboard-card">
-                  <div className="dashboard-card-title">Last Clinical Sync</div>
-                  <div className="dashboard-card-value">{userSession.lastCheckup}</div>
-                </div>
-              </div> */}
-
-              {/* <div style={{ marginTop: '28px', padding: '20px', background: '#F8FCFD', borderRadius: '14px', border: '1px solid var(--line)' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>Clinical Access Status</h3>
-                <p style={{ fontSize: '14px', color: 'var(--ink-soft)', margin: 0 }}>
-                  You are currently authenticated in the <strong>LifeTrack Hospital Network</strong>. Your electronic medical records (EMR), prescription history, and emergency contact details are active and synchronized.
-                </p>
-              </div> */}
             </div>
           ) : (
             /* Login Card Form */
@@ -299,7 +286,6 @@ export default function App() {
                 <span className="avatar-dot">
                   <img src={logo} alt="Logo" />
                 </span>
-
               </div>
 
               {/* Main Title & Subtitle */}
@@ -431,7 +417,6 @@ export default function App() {
             </div>
           )}
         </div>
-
       </>
 
       {/* Modal Dialogs */}
@@ -554,7 +539,7 @@ export default function App() {
                     background: '#F8FCFD'
                   }}
                 >
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#4A93A0', color: '#FFF', display: 'flex', alignItems: 'center', justifyCenter: 'center', fontWeight: 'bold' }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#4A93A0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                     K
                   </div>
                   <div>
@@ -576,7 +561,7 @@ export default function App() {
                     background: '#F8FCFD'
                   }}
                 >
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#6FB8C6', color: '#FFF', display: 'flex', alignItems: 'center', justifyCenter: 'center', fontWeight: 'bold' }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#6FB8C6', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
                     S
                   </div>
                   <div>
