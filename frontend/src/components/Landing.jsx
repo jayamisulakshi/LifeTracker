@@ -112,7 +112,7 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                         </p>
 
                         <div className="med-hero-ctas">
-                            <button className="med-btn med-btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }} onClick={() => document.getElementById('appointment-form')?.scrollIntoView({ behavior: 'smooth' })}>
+                            <button className="med-btn med-btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }} onClick={onOpenLogin}>
                                 Register →
                             </button>
                             <button className="med-btn med-btn-outline" style={{ padding: '14px 28px', fontSize: '15px' }} onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>

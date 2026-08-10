@@ -5,6 +5,7 @@ import Navbar from "./components/navbar.jsx";
 import logo from "./assets/LifeTrack_logo.png";
 import Patient from "./components/Patient Pages/lifeline.jsx";
 import Landing from "./components/Landing.jsx";
+import register from "./assets/registerImg.jpeg";
 
 // Inline SVGs for clean, robust icon rendering
 const EyeIcon = () => (
@@ -263,7 +264,7 @@ export default function App() {
             fontSize: '13.5px'
           }}
         >
-          ← Back to MediCare Home
+          ← Back to Home
         </button>
 
         <button className="emergency-pill" onClick={() => setShowEmergency(true)} style={{ margin: 0 }}>
@@ -274,6 +275,9 @@ export default function App() {
       {/* Main Content Body */}
       <>
         <div className="main-content">
+          <div className="login-wrapper">
+            <img src={register} alt="Logo" />
+          </div>
           {userSession ? (
             /* Authenticated Dashboard View */
             <div className="dashboard-container">
