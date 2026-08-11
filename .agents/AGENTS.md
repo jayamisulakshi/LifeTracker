@@ -24,3 +24,7 @@ As an AI development agent working on **LifeTrack**, you must load and enforce `
 5. **Git Commit & Push Policy**:
    - Do NOT commit or push code automatically.
    - Only perform git commit and git push when explicitly requested by the user.
+
+6. **Browser / Web View Verification Policy**:
+   - Do NOT use browser subagent or web view testing unless explicitly requested by the user.
+
