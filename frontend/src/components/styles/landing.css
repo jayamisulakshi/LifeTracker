@@ -220,6 +220,28 @@
   background: #EBF4F8;
 }
 
+.head-reg {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  background-color: #0F6292;
+  color: #FFFFFF;
+}
+
+.head-reg:hover {
+  background-color: #EBF4F8;
+  color: #0F6292;
+  border: 1.5px solid #0F6292;
+}
+
 /* 3. Hero Section */
 .med-hero {
   background: linear-gradient(135deg, #EBF4F8 0%, #D4E9F2 50%, #F4F9FA 100%);
@@ -396,6 +418,14 @@
   gap: 10px;
 }
 
+.med-about-wrap {
+  background: linear-gradient(135deg, #EBF4F8 0%, #D4E9F2 50%, #F4F9FA 100%);
+  border-radius: 24px;
+  padding: 70px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 /* Services Grid */
 .med-services-grid {
   display: grid;
@@ -500,52 +530,6 @@
   box-shadow: var(--med-shadow);
 }
 
-/* 6. Doctors Grid */
-.med-doctors-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 20px;
-}
-
-.med-doctor-card {
-  background: #FFFFFF;
-  border: 1px solid var(--med-border);
-  border-radius: 16px;
-  overflow: hidden;
-  text-align: center;
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-}
-
-.med-doctor-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--med-shadow-hover);
-  border-color: #0F6292;
-}
-
-.med-doctor-img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  background: #E2E8F0;
-}
-
-.med-doctor-info {
-  padding: 16px;
-}
-
-.med-doctor-info h4 {
-  font-size: 16px;
-  margin: 0 0 4px 0;
-  color: #0F172A;
-}
-
-.med-doctor-info p {
-  font-size: 12.5px;
-  color: #0F6292;
-  font-weight: 600;
-  margin: 0 0 12px 0;
-}
 
 /* 7. Action Banners Strip */
 .med-banners-grid {

@@ -212,6 +212,13 @@ export default function App() {
     }, 800);
   };
 
+  const handleLogout = () => {
+    setUserSession(null);
+    setShowPatient(false);
+    setViewMode("landing");
+    showToast("Logged out successfully", "info");
+  };
+
   if (showEmergency) {
     return (
       <div className="app-container">
@@ -223,7 +230,7 @@ export default function App() {
   if (showPatient) {
     return (
       <div className="app-container">
-        <Patient />
+        <Patient onLogout={handleLogout} />
       </div>
     );
   }
@@ -294,7 +301,7 @@ export default function App() {
 
               {/* Main Title & Subtitle */}
               <h1 className="card-title">
-                Welcome <span className="highlight">back</span>
+                Welcome To <span className="highlight">LifeTrack</span>
               </h1>
               <p className="card-subtitle">{currentConfig.subtitle}</p>
 

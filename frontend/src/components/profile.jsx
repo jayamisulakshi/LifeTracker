@@ -1,7 +1,7 @@
 import React from 'react';
 import "../components/styles/profile.css";
 
-export default function Profile() {
+export default function Profile({ onLogout }) {
     return (
         <>
             <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto' }}>
@@ -39,6 +39,9 @@ export default function Profile() {
                     <h3 className='doc-title'>Doctor Access</h3>
                     <button className='docAccess-btn'>Request a Code</button>
                 </div>
+
+                <button className='logout-btn' onClick={onLogout}>Log Out</button>
+
             </div>
 
         </>

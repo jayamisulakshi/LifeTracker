@@ -83,17 +83,14 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                 </a>
 
                 <ul className="med-nav-menu">
-                    <li className="med-nav-item active"><a href="#home">Home ▾</a></li>
+                    <li className="med-nav-item active"><a href="#home">Home</a></li>
                     <li className="med-nav-item"><a href="#about">About Us</a></li>
-                    <li className="med-nav-item"><a href="#services">Services ▾</a></li>
-                    <li className="med-nav-item"><a href="#doctors">Doctors</a></li>
-                    <li className="med-nav-item"><a href="#departments">Departments ▾</a></li>
-                    <li className="med-nav-item"><a href="#packages">Health Packages</a></li>
-                    <li className="med-nav-item"><a href="#blog">Blog</a></li>
+                    <li className="med-nav-item"><a href="#services">Services</a></li>
+                    <li className="med-nav-item"><a href="#packages">FAQ</a></li>
                 </ul>
 
                 <div className="med-header-actions">
-                    <button className="med-btn med-btn-accent" onClick={onOpenLogin}>
+                    <button className="head-reg" onClick={onOpenLogin}>
                         Register
                     </button>
                 </div>
@@ -173,7 +170,7 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
             </section>
 
             {/* 5. About Our Hospital Section */}
-            <section id="about" className="med-section" style={{ background: '#F8FCFD', borderRadius: '24px' }}>
+            <section id="about" className="med-section" style={{ borderRadius: '24px' }}>
                 <div className="med-about-wrap">
                     <div>
                         <span style={{ fontSize: '12px', fontWeight: 700, color: '#0F6292', textTransform: 'uppercase', letterSpacing: '0.08em' }}>WHO WE ARE</span>
@@ -272,10 +269,10 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                     {/* Appointment Form */}
                     <div id="appointment-form" className="med-form-card">
                         <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '24px', margin: '0 0 6px 0', color: '#0F172A' }}>
-                            Book An Appointment
+                            Get In Touch With Us
                         </h3>
                         <p style={{ fontSize: '13.5px', color: 'var(--med-text-soft)', margin: '0 0 20px 0' }}>
-                            Fill out the form below and our medical reception will confirm your slot.
+                            Questions about your health record, a partnership enquiry, or feedback on LifeTrack. We'd like to hear from you.
                         </p>
 
                         {appointmentSuccess ? (
@@ -296,33 +293,13 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                                     <label>EMAIL ADDRESS</label>
                                     <input type="email" required className="med-input" placeholder="ayush@example.com" value={appointmentForm.email} onChange={e => setAppointmentForm({ ...appointmentForm, email: e.target.value })} />
                                 </div>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                                    <div className="med-form-group">
-                                        <label>DEPARTMENT</label>
-                                        <select className="med-input" value={appointmentForm.department} onChange={e => setAppointmentForm({ ...appointmentForm, department: e.target.value })}>
-                                            <option>Cardiology</option>
-                                            <option>Neurology</option>
-                                            <option>Orthopedics</option>
-                                            <option>Pediatrics</option>
-                                            <option>Dental Care</option>
-                                        </select>
-                                    </div>
-                                    <div className="med-form-group">
-                                        <label>DOCTOR</label>
-                                        <select className="med-input" value={appointmentForm.doctor} onChange={e => setAppointmentForm({ ...appointmentForm, doctor: e.target.value })}>
-                                            <option>Dr. James Anderson</option>
-                                            <option>Dr. Sarah Mitchell</option>
-                                            <option>Dr. Michael Brown</option>
-                                            <option>Dr. Emily Johnson</option>
-                                        </select>
-                                    </div>
-                                </div>
+
                                 <div className="med-form-group">
                                     <label>YOUR MESSAGE</label>
-                                    <textarea rows={3} className="med-input" placeholder="Describe symptoms or reason for visit..." value={appointmentForm.message} onChange={e => setAppointmentForm({ ...appointmentForm, message: e.target.value })}></textarea>
+                                    <textarea rows={3} className="med-input" placeholder="Tell us how we can help...." value={appointmentForm.message} onChange={e => setAppointmentForm({ ...appointmentForm, message: e.target.value })}></textarea>
                                 </div>
-                                <button type="submit" className="med-btn med-btn-accent" style={{ width: '100%', justifyContent: 'center', padding: '12px', marginTop: '10px' }}>
-                                    Book Appointment
+                                <button type="submit" className="med-btn med-btn-accent" style={{ width: '50%', justifyContent: 'center', padding: '12px', marginTop: '10px', marginLeft: '50%' }}>
+                                    Send Message
                                 </button>
                             </form>
                         )}
@@ -345,121 +322,6 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                     </div>
                 </div>
             </section>
-
-            {/* 9. Testimonials, Articles & FAQ Section */}
-            {/* <section id="faq" className="med-section">
-                <div className="med-triple-grid"> */}
-            {/* Patient Testimonials */}
-            {/* <div>
-                        <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '22px', margin: '0 0 16px 0' }}>Patient Testimonials</h3>
-                        <div style={{ background: '#F8FCFD', border: '1px solid var(--med-border)', padding: '20px', borderRadius: '16px' }}>
-                            <div style={{ fontSize: '24px', color: '#0F6292', marginBottom: '8px' }}>“</div>
-                            <p style={{ fontSize: '13.5px', color: 'var(--med-text-soft)', fontStyle: 'italic', margin: '0 0 16px 0' }}>
-                                Excellent care and professional medical staff. The doctors were very friendly and helped me recover smoothly.
-                            </p>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100" alt="Patient" style={{ width: 40, height: 40, borderRadius: '50%' }} />
-                                <div>
-                                    <strong style={{ fontSize: '14px', display: 'block' }}>John William</strong>
-                                    <span style={{ fontSize: '12px', color: '#00A896' }}>★★★★★ Happy Patient</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
-
-            {/* Latest Health Articles */}
-            {/* <div id="blog">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                            <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '22px', margin: 0 }}>Latest Articles</h3>
-                            <a href="#blog" className="med-link-more" style={{ fontSize: '12.5px' }}>View All →</a>
-                        </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', background: '#FFFFFF', border: '1px solid var(--med-border)', padding: '10px', borderRadius: '12px' }}>
-                                <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=150&q=80" alt="Article 1" style={{ width: 60, height: 60, borderRadius: '8px', objectFit: 'cover' }} />
-                                <div>
-                                    <strong style={{ fontSize: '13.5px', display: 'block', color: '#0F172A' }}>10 Tips for a Healthy Heart</strong>
-                                    <span style={{ fontSize: '11.5px', color: 'var(--med-text-soft)' }}>May 20, 2026 • Cardiology</span>
-                                </div>
-                            </div>
-                            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', background: '#FFFFFF', border: '1px solid var(--med-border)', padding: '10px', borderRadius: '12px' }}>
-                                <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80" alt="Article 2" style={{ width: 60, height: 60, borderRadius: '8px', objectFit: 'cover' }} />
-                                <div>
-                                    <strong style={{ fontSize: '13.5px', display: 'block', color: '#0F172A' }}>Boost Immunity Naturally</strong>
-                                    <span style={{ fontSize: '11.5px', color: 'var(--med-text-soft)' }}>May 18, 2026 • Nutrition</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
-
-            {/* FAQ Accordion */}
-            {/* <div>
-                        <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '22px', margin: '0 0 16px 0' }}>Frequently Asked Questions</h3>
-                        {faqs.map((f, i) => (
-                            <div key={i} className="med-faq-item">
-                                <div className="med-faq-q" onClick={() => toggleFaq(i)}>
-                                    <span>{f.q}</span>
-                                    <span>{faqOpen === i ? '−' : '+'}</span>
-                                </div>
-                                {faqOpen === i && <div className="med-faq-a">{f.a}</div>}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section> */}
-
-            {/* 10. Insurance Partners */}
-            {/* <div id="insurance" className="med-partners-strip">
-                <span style={{ fontSize: '11.5px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--med-text-soft)', textTransform: 'uppercase' }}>OUR INSURANCE PARTNERS</span>
-                <div className="med-partners-logos">
-                    <span>aetna</span>
-                    <span>Cigna</span>
-                    <span>UnitedHealthcare</span>
-                    <span>BlueCross BlueShield</span>
-                    <span>HUMANA</span>
-                    <span>CareFirst</span>
-                </div>
-            </div> */}
-
-            {/* 11. Dark Blue Contact Info Strip */}
-            {/* <div id="contact" className="med-info-bar">
-                <div className="med-info-grid">
-                    <div>
-                        <strong style={{ display: 'block', color: '#00A896', marginBottom: '4px' }}>📍 Visit Our Hospital</strong>
-                        <span>123 Healthcare Blvd, Medical City, New York, NY 10001, USA</span>
-                    </div>
-                    <div>
-                        <strong style={{ display: 'block', color: '#00A896', marginBottom: '4px' }}>📞 Call Us Anytime</strong>
-                        <span>+1 234 567 8900<br />+1 234 567 8901</span>
-                    </div>
-                    <div>
-                        <strong style={{ display: 'block', color: '#00A896', marginBottom: '4px' }}>✉ Email Us</strong>
-                        <span>info@medicare.com<br />support@medicare.com</span>
-                    </div>
-                    <div>
-                        <strong style={{ display: 'block', color: '#00A896', marginBottom: '4px' }}>⏰ Working Hours</strong>
-                        <span>Mon - Fri: 8:00 AM - 8:00 PM<br />Sat - Sun: 9:00 AM - 5:00 PM</span>
-                    </div>
-                </div>
-            </div> */}
-
-            {/* 12. Newsletter Strip */}
-            {/* <div className="med-newsletter-strip">
-                <div className="med-news-wrap">
-                    <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '24px', margin: '0 0 6px 0' }}>Stay Updated With Our Newsletter</h3>
-                    <p style={{ fontSize: '13.5px', opacity: 0.9, margin: 0 }}>Subscribe to get health tips, news & updates directly in your inbox.</p>
-
-                    {newsSubscribed ? (
-                        <div style={{ marginTop: '16px', padding: '10px', background: 'rgba(255,255,255,0.2)', borderRadius: '8px', fontWeight: 600 }}>
-                            ✓ Thank you for subscribing to MediCare Health Newsletter!
-                        </div>
-                    ) : (
-                        <form className="med-news-form" onSubmit={handleNewsSubscribe}>
-                            <input type="email" required placeholder="Enter your email address..." value={newsEmail} onChange={e => setNewsEmail(e.target.value)} />
-                            <button type="submit" className="med-btn med-btn-accent">Subscribe</button>
-                        </form>
-                    )}
-                </div>
-            </div> */}
 
             {/* 13. Footer */}
             <footer className="med-footer">
@@ -502,7 +364,6 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                             <li><a href="#privacy">Privacy Policy</a></li>
                             <li><a href="#terms">Terms & Conditions</a></li>
                             <li><a href="#insurance">Insurance</a></li>
-                            <li><a href="#careers">Careers</a></li>
                         </ul>
                     </div>
 
@@ -511,7 +372,7 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                         <ul>
                             <li>123 Healthcare Blvd, Medical City, NY</li>
                             <li>+1 234 567 8900</li>
-                            <li>info@medicare.com</li>
+                            <li>info@lifetrack.com</li>
                         </ul>
                     </div>
                 </div>

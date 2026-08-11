@@ -8,7 +8,7 @@ import RecentAccess from './Patient Pages/recentAccess.jsx';
 import EmergencyContact from './Patient Pages/emergencyContact.jsx';
 import Profile from './profile.jsx';
 
-export default function Navbar({ onProfileClick, onTabClick, activeTab: propActiveTab }) {
+export default function Navbar({ onProfileClick, onTabClick, activeTab: propActiveTab, onLogout }) {
     const [internalTab, setInternalTab] = useState('lifeline');
 
     // Use prop value if controlled, otherwise internal state
@@ -89,7 +89,7 @@ export default function Navbar({ onProfileClick, onTabClick, activeTab: propActi
                 {currentTab === 'vault' && <DocumentVault />}
                 {currentTab === 'records' && <RecentAccess />}
                 {currentTab === 'emergency' && <EmergencyContact />}
-                {currentTab === 'profile' && <Profile />}
+                {currentTab === 'profile' && <Profile onLogout={onLogout} />}
             </main>
         </>
     );

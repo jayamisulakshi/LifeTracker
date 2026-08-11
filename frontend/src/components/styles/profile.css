@@ -78,3 +78,35 @@
     margin-top: 6px;
     font-family: var(--font-sans);
 }
+
+.logout-btn {
+    width: 25%;
+    height: 30px;
+    margin-top: 40px;
+    margin-left: auto;
+    background: var(--alert);
+    border: none;
+    color: white;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    /* box-shadow: 0 2px 4px var(--alert); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+}
+
+.logout-btn:hover {
+    background: white;
+    color: var(--alert);
+    border: 3px solid var(--alert);
+}
+
+.logout-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
