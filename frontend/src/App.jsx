@@ -4,6 +4,7 @@ import Emergency from './components/emergency.jsx';
 import Navbar from "./components/navbar.jsx";
 import logo from "./assets/LifeTrack_logo.png";
 import Patient from "./components/Patient Pages/lifeline.jsx";
+import DoctorDashboard from "./components/Doctor Pages/doctorDashboard.jsx";
 import Landing from "./components/Landing.jsx";
 import register from "./assets/registerImg.jpeg";
 
@@ -64,6 +65,7 @@ export default function App() {
   const [showEmergency, setShowEmergency] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPatient, setShowPatient] = useState(false);
+  const [showDoctor, setShowDoctor] = useState(false);
 
   // State for popups & feedback
   const [toast, setToast] = useState(null);
@@ -151,10 +153,11 @@ export default function App() {
       }
 
       // Successful login payload
+      const isDoctor = activeRole === "doctor" || healthId.startsWith("DOC");
       const mockUser = {
-        name: activeRole === "patient" ? "Kavinda Perera" : activeRole === "doctor" ? "Dr. Sarah Alwis (Cardiologist)" : "ER Emergency Responder #04",
+        name: isDoctor ? "Dr. Jayasooriya" : activeRole === "emergency" ? "ER Emergency Responder #04" : "Kavinda Perera",
         id: healthId,
-        role: activeRole,
+        role: isDoctor ? "doctor" : activeRole,
         bloodGroup: "O+",
         allergies: "Penicillin (Mild)",
         lastCheckup: "2026-07-28"
@@ -162,8 +165,12 @@ export default function App() {
 
       setUserSession(mockUser);
       showToast(`Welcome back, ${mockUser.name}! Logged in successfully.`, "success");
-      // After successful login, show patient view
-      setShowPatient(true);
+      // After successful login, show doctor or patient view based on role
+      if (isDoctor) {
+        setShowDoctor(true);
+      } else {
+        setShowPatient(true);
+      }
     }, 1000);
   };
 
@@ -215,6 +222,7 @@ export default function App() {
   const handleLogout = () => {
     setUserSession(null);
     setShowPatient(false);
+    setShowDoctor(false);
     setViewMode("landing");
     showToast("Logged out successfully", "info");
   };
@@ -223,6 +231,14 @@ export default function App() {
     return (
       <div className="app-container">
         <Emergency onBack={() => setShowEmergency(false)} />
+      </div>
+    );
+  }
+
+  if (showDoctor) {
+    return (
+      <div className="app-container">
+        <DoctorDashboard onLogout={handleLogout} />
       </div>
     );
   }
@@ -304,6 +320,31 @@ export default function App() {
                 Welcome To <span className="highlight">LifeTrack</span>
               </h1>
               <p className="card-subtitle">{currentConfig.subtitle}</p>
+
+              {/* Role Selection Tabs */}
+              <div className="role-tabs" style={{ display: 'flex', gap: '8px', marginBottom: '18px', justifyContent: 'center' }}>
+                {roles.map((role) => (
+                  <button
+                    key={role.id}
+                    type="button"
+                    className={`role-tab ${activeRole === role.id ? 'active' : ''}`}
+                    onClick={() => setActiveRole(role.id)}
+                    style={{
+                      padding: '8px 14px',
+                      borderRadius: '20px',
+                      border: activeRole === role.id ? '2px solid var(--primary)' : '1px solid var(--line)',
+                      background: activeRole === role.id ? 'var(--primary-tint)' : '#FFFFFF',
+                      color: activeRole === role.id ? 'var(--primary-dark)' : 'var(--ink-soft)',
+                      fontWeight: activeRole === role.id ? '600' : '500',
+                      cursor: 'pointer',
+                      fontSize: '13px',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    {role.label}
+                  </button>
+                ))}
+              </div>
 
               {/* Emergency Notice Banner */}
               {activeRole === "emergency" && (
