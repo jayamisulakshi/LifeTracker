@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './styles/landing.css';
 import logo from '../assets/LifeTrack_logo.png';
 import landingImg from '../assets/landingImg.jpeg';
@@ -11,7 +11,142 @@ import iconEmergency from '../assets/icons/emergency.png';
 export default function Landing({ onOpenLogin, onOpenEmergency }) {
     const [faqOpen, setFaqOpen] = useState(null);
     const [newsEmail, setNewsEmail] = useState('');
-    const [newsSubscribed, setNewsSubscribed] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [activeNav, setActiveNav] = useState('home');
+    const canvasRef = useRef(null);
+
+    // Track page scroll position to apply floating glass navbar styling
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const handleNavClick = (e, sectionId) => {
+        e.preventDefault();
+        setActiveNav(sectionId);
+        const element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
+    // Interactive Constellation Node Mesh Animation in Hero Background
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+
+        let width = (canvas.width = canvas.parentElement.offsetWidth);
+        let height = (canvas.height = canvas.parentElement.offsetHeight);
+
+        const handleResize = () => {
+            if (!canvas || !canvas.parentElement) return;
+            width = canvas.width = canvas.parentElement.offsetWidth;
+            height = canvas.height = canvas.parentElement.offsetHeight;
+        };
+        window.addEventListener('resize', handleResize);
+
+        // Constellation Nodes setup
+        const particleCount = Math.min(Math.floor(width / 20), 55);
+        const particles = [];
+        const colors = ['rgba(15, 98, 146, ', 'rgba(0, 168, 150, ', 'rgba(2, 132, 199, '];
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+                radius: Math.random() * 2.5 + 1.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                alpha: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        let mouse = { x: null, y: null, maxDist: 140 };
+        const handleMouseMove = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        };
+        const handleMouseLeave = () => {
+            mouse.x = null;
+            mouse.y = null;
+        };
+
+        const heroEl = canvas.parentElement;
+        heroEl.addEventListener('mousemove', handleMouseMove);
+        heroEl.addEventListener('mouseleave', handleMouseLeave);
+
+        const render = () => {
+            ctx.clearRect(0, 0, width, height);
+
+            // Update & draw particles
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                // Draw node dot
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color + p.alpha + ')';
+                ctx.fill();
+
+                // Connect nearby node lines
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 115) {
+                        const lineAlpha = (1 - dist / 115) * 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(15, 98, 146, ${lineAlpha})`;
+                        ctx.lineWidth = 0.9;
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect with cursor proximity
+                if (mouse.x !== null && mouse.y !== null) {
+                    const mdx = p.x - mouse.x;
+                    const mdy = p.y - mouse.y;
+                    const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+                    if (mdist < mouse.maxDist) {
+                        const mAlpha = (1 - mdist / mouse.maxDist) * 0.45;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(0, 168, 150, ${mAlpha})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(render);
+        };
+
+        render();
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+            heroEl.removeEventListener('mousemove', handleMouseMove);
+            heroEl.removeEventListener('mouseleave', handleMouseLeave);
+            cancelAnimationFrame(animationFrameId);
+        };
+    }, []);
 
     // Appointment Form State
     const [appointmentForm, setAppointmentForm] = useState({
@@ -71,10 +206,10 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
         <div className="landing-container">
 
             {/* 2. Main Navigation Header */}
-            <header className="med-header">
-                <a href="#home" className="med-brand">
+            <header className={`med-header ${isScrolled ? 'scrolled' : ''}`}>
+                <a href="#home" className="med-brand" onClick={(e) => handleNavClick(e, 'home')}>
                     <div className="med-logo-icon">
-                        <img src={logo} alt="Logo" style={{ width: 28, height: 28, objectFit: 'contain' }} />
+                        <img src={logo} alt="Logo" style={{ width: 30, height: 30, objectFit: 'contain' }} />
                     </div>
                     <div className="med-brand-text">
                         <h2>LifeTrack</h2>
@@ -83,69 +218,146 @@ export default function Landing({ onOpenLogin, onOpenEmergency }) {
                 </a>
 
                 <ul className="med-nav-menu">
-                    <li className="med-nav-item active"><a href="#home">Home</a></li>
-                    <li className="med-nav-item"><a href="#about">About Us</a></li>
-                    <li className="med-nav-item"><a href="#services">Services</a></li>
-                    <li className="med-nav-item"><a href="#packages">FAQ</a></li>
+                    <li className={`med-nav-item ${activeNav === 'home' ? 'active' : ''}`}>
+                        <a href="#home" onClick={(e) => handleNavClick(e, 'home')}>HOME</a>
+                    </li>
+                    <li className={`med-nav-item ${activeNav === 'services' ? 'active' : ''}`}>
+                        <a href="#services" onClick={(e) => handleNavClick(e, 'services')}>SERVICES</a>
+                    </li>
+                    <li className={`med-nav-item ${activeNav === 'about' ? 'active' : ''}`}>
+                        <a href="#about" onClick={(e) => handleNavClick(e, 'about')}>ABOUT US</a>
+                    </li>
+                    <li className={`med-nav-item ${activeNav === 'packages' ? 'active' : ''}`}>
+                        <a href="#packages" onClick={(e) => handleNavClick(e, 'packages')}>FAQ</a>
+                    </li>
                 </ul>
 
                 <div className="med-header-actions">
-                    <button className="head-reg" onClick={onOpenLogin}>
-                        Register
+                    <button className="med-btn-emergency-nav" onClick={onOpenEmergency}>
+                        <span className="emergency-red-dot"></span>
+                        <span>Emergency Access</span>
+                    </button>
+
+                    <button className="med-btn-portal-nav" onClick={onOpenLogin}>
+                        <span>Register</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
                     </button>
                 </div>
             </header>
 
             {/* 3. Hero Banner Section */}
             <section id="home" className="med-hero">
+                <canvas ref={canvasRef} className="hero-constellation-canvas" />
+                <div className="med-hero-backdrop-glow"></div>
+
                 <div className="med-hero-wrap">
-                    <div>
+                    <div className="med-hero-content-left">
                         <div className="med-eyebrow">
-                            🛡 Trusted Healthcare For Your Family
+                            TRUSTED HEALTHCARE FOR YOUR FAMILY
                         </div>
-                        <h1>Your Health <br /><span className="highlight">Our Priority</span></h1>
+
+                        <h1 className="med-hero-title">
+                            Your Health for a <br />
+                            <span className="highlight-blue">Our Priority</span>
+                        </h1>
+
                         <p className="lede">
-                            We provide exceptional healthcare services with compassion, cutting-edge medical technology, and world-class specialists dedicated to your lifelong well-being.
+                            Sri Lanka’s centralized digital health record system that unifies all your healthcare records and emergency information in one secure, patient-controlled, lifelong health profile.
                         </p>
 
                         <div className="med-hero-ctas">
-                            <button className="med-btn med-btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }} onClick={onOpenLogin}>
-                                Register →
+                            <button className="med-btn-pill-primary" onClick={onOpenLogin}>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>REGISTER</span>
                             </button>
-                            <button className="med-btn med-btn-outline" style={{ padding: '14px 28px', fontSize: '15px' }} onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>
-                                Learn More →
+
+                            <button
+                                className="med-btn-pill-outline"
+                                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                            >
+                                <span className="play-icon-circle">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </span>
+                                <span>LEARN MORE</span>
                             </button>
                         </div>
 
-                        <div className="med-stats-grid">
-                            <div className="med-stat-item">
-                                <h3>25+</h3>
-                                <p>Years Experience</p>
+                        {/* Lifelong Health Record Trust & Compliance Indicators */}
+                        <div className="lifetrack-hero-trust-bar">
+                            <div className="trust-pill-card">
+                                <div className="trust-pill-icon shield-blue">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6292" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                </div>
+                                <div className="trust-pill-text">
+                                    <strong>PDPA Act No. 9 Compliant</strong>
+                                    <span>Sri Lanka Personal Data Protection</span>
+                                </div>
                             </div>
-                            <div className="med-stat-item">
-                                <h3>15K+</h3>
-                                <p>Happy Patients</p>
-                            </div>
-                            <div className="med-stat-item">
-                                <h3>50+</h3>
-                                <p>Expert Doctors</p>
+
+                            <div className="trust-pill-card">
+                                <div className="trust-pill-icon key-teal">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A896" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                </div>
+                                <div className="trust-pill-text">
+                                    <strong>100% Patient Consent</strong>
+                                    <span>Time-Limited OTP & QR Doctor Access</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div className="med-hero-image-wrap">
                         <div className="med-hero-img-card">
-                            <img src={landingImg} alt="Doctor Specialist" />
-                            {/* <div className="med-floating-badge">
-                                <div className="med-badge-icon">✓</div>
-                                <div>
-                                    <strong style={{ fontSize: '14px', display: 'block' }}>99.8% Satisfaction</strong>
-                                    <span style={{ fontSize: '12px', color: 'var(--med-text-soft)' }}>Top Rated Hospital</span>
+                            <img src={landingImg} alt="Healthcare & Medical" />
+
+                            {/* Floating Badge Top Right */}
+                            <div className="med-floating-badge badge-top-right">
+                                <div className="badge-icon-box badge-icon-blue">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6292" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
                                 </div>
-                            </div> */}
+                                <div className="badge-text-meta">
+                                    <strong>Encrypted Vault</strong>
+                                    <span>100% Private & Consent-Driven</span>
+                                </div>
+                            </div>
+
+                            {/* Floating Badge Bottom Left */}
+                            <div className="med-floating-badge badge-bottom-left">
+                                <div className="badge-icon-box badge-icon-teal">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00A896" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                                        <path d="M14 14h3v3h-3z" />
+                                        <path d="M18 18h3v3h-3z" />
+                                    </svg>
+                                </div>
+                                <div className="badge-text-meta">
+                                    <strong>Emergency QR Card</strong>
+                                    <span>Scan-Ready for First Responders</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div className="med-hero-bottom-fade"></div>
             </section>
 
             {/* 4. Our Medical Services Section */}
