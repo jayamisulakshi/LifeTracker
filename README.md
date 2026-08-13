@@ -62,32 +62,49 @@ npm run preview
 
 ### System Architecture Diagram
 
-![System Architecture Diagram](docs/architecture.png)
+```mermaid
+graph TD
+    Actor[User / Doctor / First Responder] -->|Web Browser Access| FEApp[React Frontend SPA - Vite :5173]
+
+    subgraph Frontend Core Architecture
+        FEApp --> Router[App Navigation & State Manager]
+        Router --> Landing[Landing Page / Product Showcase]
+        Router --> Auth[Role Switcher: Patient / Doctor / Emergency]
+
+        subgraph Patient Portal
+            Auth --> PatientDash[Patient Lifeline Dashboard]
+            PatientDash --> Timeline[Medical Timeline & Vaccination]
+            PatientDash --> Vault[Secure Document Vault]
+            PatientDash --> AccessLog[Consent & Access Audit Logs]
+            PatientDash --> QRGen[Emergency QR Card]
+        end
+
+        subgraph Doctor Portal
+            Auth --> DoctorDash[Doctor Clinical Portal]
+            DoctorDash --> PatientSearch[Patient Record Lookup]
+            DoctorDash --> OTPReq[Time-Limited Consent Verification]
+            DoctorDash --> AddRecord[Consultation Note Entry]
+        end
+
+        subgraph Emergency Portal
+            Auth --> EmergencyQR[24/7 Emergency Access View]
+            EmergencyQR --> SafetyData[Blood Group / Allergies / Contacts]
+        end
+    end
+
+    subgraph Data & Storage Layer
+        PatientDash --> LocalState[React Component State & LocalStorage]
+        DoctorDash --> LocalState
+        EmergencyQR --> SafetyDataFilter[Critical Safety Data Exporter]
+    end
+```
+
 
 ### System Workflow Explanation
 1. **Patient Ownership**: Patients maintain complete ownership of their lifelong health timeline, document vault, and access permissions.
 2. **Time-Limited Doctor Authorization**: Healthcare providers request access via temporary authorization tokens; access automatically expires to protect patient privacy.
 3. **24/7 Emergency Mode**: First responders scan the patient's Emergency QR code to immediately view pre-selected life-saving data (blood group, critical allergies, emergency contacts) without requiring password login.
 
-### Hardware / IoT & Sensor Data Integration (Hardware Simulation Note)
-* **Current Software Implementation**: LifeTrack operates as a digital health record software system focused on longitudinal clinical records, consent management, and emergency profiles.
-* **IoT & Wearable Sensor Architecture (Future / Integration Readiness)**:
-  * **Acquisition Protocol**: If integrating physical hardware sensors (e.g., IoT pulse oximeters, wearable ECG monitors, smart blood pressure cuffs), real-time sensor data would be transmitted via **Bluetooth Low Energy (BLE)** or **MQTT over TLS** to the REST API.
-  * **Expected Data Format**: Structured JSON payload containing device ID, telemetry metrics, and timestamp:
-    ```json
-    {
-      "patientId": "LK-892401",
-      "timestamp": "2026-08-13T19:18:00Z",
-      "vitals": {
-        "heartRateBpm": 72,
-        "spo2Percent": 98,
-        "bloodPressure": "120/80"
-      }
-    }
-    ```
-  * **Code Injection Point**: In the software pipeline, simulated sensor inputs are injected directly into the Patient Lifeline timeline state ([frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx)) under the Vitals monitoring view.
-
----
 
 ## 💡 Technical Challenges & Creative Solutions
 
