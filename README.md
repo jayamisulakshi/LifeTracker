@@ -162,4 +162,4 @@ graph TD
 
 ## 🎬 Video Submission Link
 
-* **Project Demonstration Video**: `https://youtu.be/IwXIlKjHSIE`
+* **Project Demonstration Video**: 🎥 [Watch Our Project Demo on YouTube](https://youtu.be/IwXIlKjHSIE)
