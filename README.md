@@ -1,8 +1,5 @@
 # LifeTrack — Lifelong Digital Health Record System
 
-> 📋 **Submission Scope Notice**: This `README.md` document applies to both **Software Code Submissions** and **Firmware/Hardware Code Submissions**. It is included in both the GitHub repository root and the Zipped Code submission package.
-
----
 
 ## 📌 Project Overview
 
