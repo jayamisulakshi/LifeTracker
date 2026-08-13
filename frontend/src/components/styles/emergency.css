@@ -1,0 +1,684 @@
+/* ==========================================================================
+   LIFETRACK EMERGENCY ACCESS PAGE - HERO MATCHED LIGHT GLASS THEME
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+.emg-page-container {
+  min-height: 100vh;
+  background: linear-gradient(115deg, #FFFFFF 0%, #F0F6FC 45%, #E6F0FA 100%);
+  color: #0F172A;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 60px;
+}
+
+.emg-ambient-glow {
+  position: absolute;
+  top: -100px;
+  right: -80px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(15, 98, 146, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.emg-ambient-glow-left {
+  position: absolute;
+  top: 30%;
+  left: -120px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 168, 150, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 1. Header Navigation Bar (Matches Homepage Header) */
+.emg-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid #E2E8F0;
+  padding: 16px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(15, 98, 146, 0.05);
+}
+
+.emg-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.emg-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #EBF4F8;
+  border: 1px solid rgba(15, 98, 146, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emg-brand-text h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.emg-brand-text span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0F6292;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.emg-live-triage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #FFF5F5;
+  border: 1px solid #FFC9C9;
+  border-radius: 50px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #DC2626;
+  text-transform: uppercase;
+}
+
+.emg-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #EF4444;
+  box-shadow: 0 0 8px #EF4444;
+  animation: emgPulse 1.8s infinite;
+}
+
+@keyframes emgPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.emg-btn-back {
+  background: #F1F5F9;
+  color: #0F6292;
+  border: 1.5px solid #E2E8F0;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.emg-btn-back:hover {
+  background: #0F6292;
+  color: #FFFFFF;
+  border-color: #0F6292;
+  transform: translateX(-2px);
+  box-shadow: 0 4px 12px rgba(15, 98, 146, 0.2);
+}
+
+/* 2. Main Content Container */
+.emg-main-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 36px auto 0;
+  padding: 0 24px;
+}
+
+/* Demo Patient Selector Strip */
+.emg-selector-strip {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 16px rgba(15, 98, 146, 0.04);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.emg-selector-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.emg-selector-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.emg-patient-pill {
+  background: #F1F5F9;
+  border: 1.5px solid #E2E8F0;
+  color: #475569;
+  padding: 7px 18px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.emg-patient-pill:hover,
+.emg-patient-pill.active {
+  background: #0F6292;
+  border-color: #0F6292;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 98, 146, 0.25);
+}
+
+/* Dual Column Layout */
+.emg-grid-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left Card: Patient Summary Sidebar */
+.emg-card-sidebar {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px -5px rgba(15, 98, 146, 0.08);
+}
+
+.emg-sidebar-header {
+  background: linear-gradient(135deg, #0F6292 0%, #0A4366 100%);
+  color: #FFFFFF;
+  padding: 28px 24px;
+  position: relative;
+  text-align: center;
+}
+
+.emg-triage-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #E0F2FE;
+}
+
+.emg-patient-name {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0 2px 0;
+  color: #FFFFFF;
+}
+
+.emg-patient-nic {
+  font-size: 12.5px;
+  color: #BAE6FD;
+  font-weight: 500;
+}
+
+/* Blood Group Hero Highlight Badge */
+.emg-blood-badge-wrap {
+  margin: 20px 0 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.emg-blood-group-badge {
+  background: #FFFFFF;
+  color: #DC2626;
+  padding: 12px 22px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emg-blood-icon-svg {
+  width: 24px;
+  height: 24px;
+  color: #DC2626;
+  flex-shrink: 0;
+}
+
+.emg-blood-val {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: #DC2626;
+}
+
+.emg-blood-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #64748B;
+  display: block;
+}
+
+.emg-sidebar-body {
+  padding: 24px;
+}
+
+.emg-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emg-meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #E2E8F0;
+  padding-bottom: 10px;
+  font-size: 13.5px;
+}
+
+.emg-meta-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.emg-meta-lbl {
+  color: #64748B;
+  font-weight: 600;
+}
+
+.emg-meta-val {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.emg-meta-val.mono {
+  font-family: monospace;
+  background: #F1F5F9;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #0F6292;
+  border: 1px solid #E2E8F0;
+}
+
+/* Hotline Box in Sidebar */
+.emg-hotline-card {
+  background: linear-gradient(135deg, #FFF5F5 0%, #FEF2F2 100%);
+  border: 1.5px solid #FECDD3;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #9F1239;
+  transition: all 0.25s ease;
+}
+
+.emg-hotline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.15);
+  border-color: #E11D48;
+}
+
+.emg-hotline-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #E11D48;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emg-hotline-info strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.emg-hotline-info span {
+  font-size: 11.5px;
+  color: #BE123C;
+  font-weight: 600;
+}
+
+/* Right Main Triage Panel */
+.emg-panel-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.emg-section-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 25px -4px rgba(15, 98, 146, 0.05);
+}
+
+.emg-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.emg-icon-bubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emg-icon-bubble.rose {
+  background: #FFE4E6;
+  border: 1px solid #FECDD3;
+  color: #E11D48;
+}
+
+.emg-icon-bubble.amber {
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #D97706;
+}
+
+.emg-icon-bubble.teal {
+  background: #CCFBF1;
+  border: 1px solid #99F6E4;
+  color: #0D9488;
+}
+
+.emg-icon-bubble.blue {
+  background: #E0F2FE;
+  border: 1px solid #BAE6FD;
+  color: #0284C7;
+}
+
+.emg-card-title-wrap h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.emg-card-title-wrap p {
+  font-size: 12.5px;
+  color: #64748B;
+  margin: 2px 0 0 0;
+}
+
+/* High-Alert Allergies Grid */
+.emg-allergies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.emg-allergy-pill {
+  background: #FFF1F2;
+  border: 1.5px solid #FECDD3;
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.allergy-alert-icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #FFE4E6;
+  color: #E11D48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.emg-allergy-pill strong {
+  display: block;
+  font-size: 14px;
+  color: #9F1239;
+  font-weight: 700;
+}
+
+.emg-allergy-pill span {
+  font-size: 11.5px;
+  color: #BE123C;
+}
+
+/* Chronic Conditions List */
+.emg-conditions-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.emg-condition-chip {
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip-dot-amber {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D97706;
+}
+
+/* Active Medications List */
+.emg-meds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emg-med-item {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+}
+
+.emg-med-item:hover {
+  border-color: #CBD5E1;
+}
+
+.emg-med-info strong {
+  display: block;
+  font-size: 14px;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.emg-med-info span {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.emg-med-freq {
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* Emergency ICE Contact Cards */
+.emg-ice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.emg-ice-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emg-ice-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ice-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0F6292;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.emg-ice-header strong {
+  display: block;
+  font-size: 14.5px;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.emg-ice-header span {
+  font-size: 11.5px;
+  color: #00A896;
+  font-weight: 600;
+}
+
+.emg-btn-call-ice {
+  background: #0F6292;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(15, 98, 146, 0.2);
+}
+
+.emg-btn-call-ice:hover {
+  background: #0A4366;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 98, 146, 0.3);
+}
+
+/* Footer Compliance Disclaimer */
+.emg-disclaimer-bar {
+  text-align: center;
+  color: #64748B;
+  font-size: 12px;
+  margin-top: 40px;
+  line-height: 1.65;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 16px 24px;
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .emg-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .emg-header-bar {
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .emg-header-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .emg-selector-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .emg-selector-pills {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .emg-ice-cards {
+    grid-template-columns: 1fr;
+  }
+}
