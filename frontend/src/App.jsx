@@ -8,7 +8,7 @@ import DoctorDashboard from "./components/Doctor Pages/doctorDashboard.jsx";
 import Landing from "./components/Landing.jsx";
 import register from "./assets/registerImg.jpeg";
 
-// Inline SVGs for clean, robust icon rendering
+// Inline SVGs for clean vector icon rendering (Zero Emojis)
 const EyeIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
@@ -49,6 +49,91 @@ const CheckCircleIcon = () => (
   </svg>
 );
 
+const ShieldCheckIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+    <polyline points="9 12 11 14 15 10" />
+  </svg>
+);
+
+const ActivityIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+  </svg>
+);
+
+const QrCodeIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="5" height="5" x="3" y="3" rx="1" />
+    <rect width="5" height="5" x="16" y="3" rx="1" />
+    <rect width="5" height="5" x="3" y="16" rx="1" />
+    <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+    <path d="M21 21v.01" />
+    <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+    <path d="M3 12h.01" />
+    <path d="M12 3h.01" />
+    <path d="M12 16v.01" />
+    <path d="M16 12h1" />
+    <path d="M21 12v.01" />
+    <path d="M12 21v-1" />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+);
+
+const UserIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const UserPlusIcon = ({ className }) => (
+  <svg width="20" height="20" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <line x1="19" x2="19" y1="8" y2="14" />
+    <line x1="16" x2="22" y1="11" y2="11" />
+  </svg>
+);
+
+const ArrowRightIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+const SparklesIcon = ({ className }) => (
+  <svg width="20" height="20" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  </svg>
+);
+
+const CreditCardIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="20" height="14" x="2" y="5" rx="2" />
+    <line x1="2" x2="22" y1="10" y2="10" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const HeartPulseIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  </svg>
+);
+
 const roles = [
   { id: "patient", label: "Patient" },
   { id: "doctor", label: "Doctor portal" },
@@ -57,6 +142,7 @@ const roles = [
 
 export default function App() {
   const [viewMode, setViewMode] = useState("landing"); // 'landing' | 'login'
+  const [authMode, setAuthMode] = useState("login"); // 'login' | 'register'
   const [activeRole, setActiveRole] = useState("patient");
   const [healthId, setHealthId] = useState("LK-HLT-1958-004821");
   const [password, setPassword] = useState("••••••••••••");
@@ -196,6 +282,7 @@ export default function App() {
     const generatedId = `LK-HLT-2026-${Math.floor(100000 + Math.random() * 900000)}`;
     setModalType(null);
     setHealthId(generatedId);
+    setAuthMode("login");
     showToast(`Registration Successful! Your National Health ID is ${generatedId}`, "success");
   };
 
@@ -227,10 +314,17 @@ export default function App() {
     showToast("Logged out successfully", "info");
   };
 
+  const handleGoHome = () => {
+    setShowPatient(false);
+    setShowDoctor(false);
+    setShowEmergency(false);
+    setViewMode("landing");
+  };
+
   if (showEmergency) {
     return (
       <div className="app-container">
-        <Emergency onBack={() => setShowEmergency(false)} />
+        <Emergency onBack={() => setShowEmergency(false)} onGoHome={handleGoHome} />
       </div>
     );
   }
@@ -238,7 +332,7 @@ export default function App() {
   if (showDoctor) {
     return (
       <div className="app-container">
-        <DoctorDashboard onLogout={handleLogout} />
+        <DoctorDashboard onLogout={handleLogout} onGoHome={handleGoHome} />
       </div>
     );
   }
@@ -246,7 +340,7 @@ export default function App() {
   if (showPatient) {
     return (
       <div className="app-container">
-        <Patient onLogout={handleLogout} />
+        <Patient onLogout={handleLogout} onGoHome={handleGoHome} />
       </div>
     );
   }
@@ -263,7 +357,26 @@ export default function App() {
   }
 
   return (
-    <div className="app-container">
+    <div className="auth-page-container">
+      {/* Top Header Bar for Login / Registration View */}
+      <div className="auth-top-nav">
+        <button
+          type="button"
+          className="auth-nav-btn back-home-btn"
+          onClick={handleGoHome}
+        >
+          &larr; Back to Home
+        </button>
+
+        <button
+          type="button"
+          className="auth-nav-btn hero-emergency-btn"
+          onClick={() => setShowEmergency(true)}
+        >
+          <span className="ep-dot" /> Emergency Access
+        </button>
+      </div>
+
       {/* Toast Notification Banner */}
       {toast && (
         <div className={`toast-notification toast-${toast.type}`}>
@@ -272,360 +385,347 @@ export default function App() {
         </div>
       )}
 
-      {/* Navigation Header when in Login View */}
-      <div style={{ padding: '16px 28px', background: '#FFFFFF', borderBottom: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <button
-          onClick={() => setViewMode("landing")}
-          style={{
-            border: 'none',
-            background: 'var(--primary-tint)',
-            color: 'var(--primary-dark)',
-            padding: '8px 16px',
-            borderRadius: '8px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            fontSize: '13.5px'
-          }}
-        >
-          ← Back to Home
-        </button>
+      {/* Atmospheric Background Glows & Mesh Overlay */}
+      <div className="auth-bg-glow glow-1" />
+      <div className="auth-bg-glow glow-2" />
+      <div className="auth-bg-overlay" />
 
-        <button className="emergency-pill" onClick={() => setShowEmergency(true)} style={{ margin: 0 }}>
-          <span className="ep-dot"></span> Emergency View
-        </button>
-      </div>
-
-      {/* Main Content Body */}
-      <>
-        <div className="main-content">
-          <div className="login-wrapper">
-            <img src={register} alt="Logo" />
-          </div>
-          {userSession ? (
-            /* Authenticated Dashboard View */
-            <div className="dashboard-container">
+      {/* Split Hero & Auth Layout Container */}
+      <div className="auth-split-layout">
+        
+        {/* Left Column: Hero Branding & Feature Highlights */}
+        <div className="hero-section">
+          {/* Top Brand Header */}
+          <div className="hero-brand">
+            <div className="hero-logo-box">
+              <img src={logo} alt="LifeTrack Logo" />
             </div>
-          ) : (
-            /* Login Card Form */
-            <div className="login-card">
-              {/* Top Dot Graphic */}
-              <div className="avatar-badge">
-                <span className="avatar-dot">
-                  <img src={logo} alt="Logo" />
-                </span>
-              </div>
+            <div className="hero-brand-text">
+              <span className="hero-brand-name">LIFETRACK</span>
+              <span className="hero-brand-tag">DIGITAL HEALTH RECORD SYSTEM</span>
+            </div>
+          </div>
 
-              {/* Main Title & Subtitle */}
-              <h1 className="card-title">
-                Welcome To <span className="highlight">LifeTrack</span>
-              </h1>
-              <p className="card-subtitle">{currentConfig.subtitle}</p>
+          {/* Main Hero Copy */}
+          <div className="hero-content">
+            <div className="hero-eyebrow">
+              <SparklesIcon className="eyebrow-icon" />
+              <span>PATIENT & PROVIDER PORTAL</span>
+            </div>
 
-              {/* Role Selection Tabs */}
-              <div className="role-tabs" style={{ display: 'flex', gap: '8px', marginBottom: '18px', justifyContent: 'center' }}>
-                {roles.map((role) => (
-                  <button
-                    key={role.id}
-                    type="button"
-                    className={`role-tab ${activeRole === role.id ? 'active' : ''}`}
-                    onClick={() => setActiveRole(role.id)}
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: '20px',
-                      border: activeRole === role.id ? '2px solid var(--primary)' : '1px solid var(--line)',
-                      background: activeRole === role.id ? 'var(--primary-tint)' : '#FFFFFF',
-                      color: activeRole === role.id ? 'var(--primary-dark)' : 'var(--ink-soft)',
-                      fontWeight: activeRole === role.id ? '600' : '500',
-                      cursor: 'pointer',
-                      fontSize: '13px',
-                      transition: 'all 0.2s ease'
-                    }}
-                  >
-                    {role.label}
-                  </button>
-                ))}
-              </div>
+            <h1 className="hero-title">
+              Great to see you <span className="gradient-text">again</span>
+            </h1>
 
-              {/* Emergency Notice Banner */}
-              {activeRole === "emergency" && (
-                <div className="emergency-banner">
-                  <ShieldAlertIcon />
-                  <span>Authorized ER Triage Mode - Priority Bypass Active</span>
+            <p className="hero-subtitle">
+              Sign in to continue where you left off. Your health history. Your medical timeline. All in one secure place.
+            </p>
+
+            {/* Feature Highlights Grid */}
+            <div className="hero-features">
+              <div className="feature-item">
+                <div className="feature-icon-box">
+                  <ShieldCheckIcon />
                 </div>
-              )}
+                <div className="feature-info">
+                  <h3>Enterprise Grade Security</h3>
+                  <p>Your health data is encrypted and protected with patient-centric consent controls.</p>
+                </div>
+              </div>
 
-              {/* Auth Form */}
-              <form className="auth-form" onSubmit={handleSubmit}>
-                {/* Health ID Field */}
-                <div className="form-group">
-                  <label className="form-label">{currentConfig.label}</label>
-                  <div className="input-wrapper">
-                    <input
-                      type="text"
-                      className="form-input mono-input"
-                      value={healthId}
-                      onChange={(e) => setHealthId(e.target.value)}
-                      placeholder={currentConfig.placeholder}
-                      required
-                    />
+              <div className="feature-item">
+                <div className="feature-icon-box">
+                  <ActivityIcon />
+                </div>
+                <div className="feature-info">
+                  <h3>Lifelong Medical Timeline</h3>
+                  <p>Access complete medical records from childhood growth to adult healthcare seamlessly.</p>
+                </div>
+              </div>
+
+              <div className="feature-item">
+                <div className="feature-icon-box">
+                  <QrCodeIcon />
+                </div>
+                <div className="feature-info">
+                  <h3>Emergency QR Access</h3>
+                  <p>Instant access to critical medical data for authorized emergency triage staff.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="auth-card-container">
+          <div className="glass-auth-card">
+
+            {authMode === "login" ? (
+              /* LOGIN FORM MODE */
+              <div className="auth-card-body">
+                <div className="card-header-group">
+                  <h2 className="card-heading">
+                    Welcome back <SparklesIcon className="heading-sparkle" />
+                  </h2>
+                  <p className="card-subheading">
+                    Please enter your details to sign in to your account.
+                  </p>
+                </div>
+
+                {/* Role Selection Tabs */}
+                <div className="role-pill-group">
+                  {roles.map((role) => (
+                    <button
+                      key={role.id}
+                      type="button"
+                      className={`role-pill ${activeRole === role.id ? 'active' : ''}`}
+                      onClick={() => setActiveRole(role.id)}
+                    >
+                      {role.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Emergency Notice Banner */}
+                {activeRole === "emergency" && (
+                  <div className="emergency-banner-dark">
+                    <ShieldAlertIcon />
+                    <span>Authorized ER Triage Mode - Priority Access Active</span>
                   </div>
-                </div>
+                )}
 
-                {/* Password Field */}
-                <div className="form-group">
-                  <label className="form-label">PASSWORD</label>
-                  <div className="input-wrapper">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      className="form-input"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter password"
-                      required
-                    />
+                {/* Auth Form */}
+                <form className="auth-form-dark" onSubmit={handleSubmit}>
+                  {/* ID Input */}
+                  <div className="form-field">
+                    <label className="field-label">{currentConfig.label}</label>
+                    <div className="glass-input-wrapper">
+                      <span className="input-left-icon">
+                        <UserIcon />
+                      </span>
+                      <input
+                        type="text"
+                        className="glass-input mono-text"
+                        value={healthId}
+                        onChange={(e) => setHealthId(e.target.value)}
+                        placeholder={currentConfig.placeholder}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Password Input */}
+                  <div className="form-field">
+                    <label className="field-label">PASSWORD</label>
+                    <div className="glass-input-wrapper">
+                      <span className="input-left-icon">
+                        <LockIcon />
+                      </span>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        className="glass-input"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="eye-toggle-btn"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label="Toggle password visibility"
+                      >
+                        {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Options Row */}
+                  <div className="form-options-row">
+                    <label className="remember-checkbox-label">
+                      <input
+                        type="checkbox"
+                        className="dark-checkbox"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                      />
+                      <span>Remember me</span>
+                    </label>
+
                     <button
                       type="button"
-                      className="toggle-password-btn"
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label="Toggle password visibility"
+                      className="forgot-link-btn"
+                      onClick={() => setModalType("forgot")}
                     >
-                      {showPassword ? (
-                        <>
-                          <EyeOffIcon /> Hide
-                        </>
-                      ) : (
-                        <>
-                          <EyeIcon /> Show
-                        </>
-                      )}
+                      Forgot password?
                     </button>
                   </div>
+
+                  {/* Submit Button */}
+                  <button type="submit" className="glass-submit-btn" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <span className="spinner-white" />
+                        <span>Authenticating...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Sign in</span>
+                        <ArrowRightIcon />
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {/* Divider */}
+                <div className="dark-divider">
+                  <span>OR CONTINUE WITH</span>
                 </div>
 
-                {/* Form Options: Remember Me & Forgot Password */}
-                <div className="form-options">
-                  <label className="remember-label">
-                    <input
-                      type="checkbox"
-                      className="remember-checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                    />
-                    <span>Remember me</span>
-                  </label>
-
+                {/* Social / OAuth Buttons */}
+                <div className="social-btn-grid">
                   <button
                     type="button"
-                    className="forgot-btn"
-                    onClick={() => setModalType("forgot")}
+                    className="social-glass-btn"
+                    onClick={() => setModalType("google")}
                   >
-                    Forgot password?
+                    <GoogleIcon />
+                    <span>Google</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="social-glass-btn"
+                    onClick={() => setModalType("google")}
+                  >
+                    <ShieldCheckIcon />
+                    <span>SLMC Portal</span>
                   </button>
                 </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  className="submit-btn"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <span className="spinner"></span>
-                      <span>Authenticating...</span>
-                    </>
-                  ) : (
-                    <span>Log in</span>
-                  )}
-                </button>
-              </form>
-
-              {/* Divider */}
-              <div className="divider">
-                <span className="divider-text">OR</span>
+                {/* Toggle Mode Footer */}
+                <div className="card-footer-switch">
+                  Don't have an account?{" "}
+                  <button
+                    type="button"
+                    className="switch-mode-link"
+                    onClick={() => setAuthMode("register")}
+                  >
+                    Create account
+                  </button>
+                </div>
               </div>
-
-              {/* Google Sign-in Button */}
-              <button
-                type="button"
-                className="google-btn"
-                onClick={() => setModalType("google")}
-              >
-                <GoogleIcon />
-                <span>Sign in with Google</span>
-              </button>
-
-              {/* Sign Up Prompt Footer */}
-              <div className="signup-prompt">
-                Don't have an account?
-                <button
-                  type="button"
-                  className="signup-link-btn"
-                  onClick={() => setModalType("signup")}
-                >
-                  Sign up
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </>
-
-      {/* Modal Dialogs */}
-      {modalType && (
-        <div className="modal-backdrop" onClick={() => setModalType(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="modal-title">
-                {modalType === "forgot" && "Reset Password"}
-                {modalType === "signup" && "Register Health ID"}
-                {modalType === "google" && "Sign in with Google"}
-              </h2>
-              <button
-                className="modal-close-btn"
-                onClick={() => setModalType(null)}
-              >
-                &times;
-              </button>
-            </div>
-
-            {/* Forgot Password Modal */}
-            {modalType === "forgot" && (
-              <form onSubmit={handleResetSubmit} className="auth-form">
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-soft)', marginBottom: '8px' }}>
-                  Enter your registered Email Address or National Health ID to receive a secure recovery code.
-                </p>
-                <div className="form-group">
-                  <label className="form-label">EMAIL OR HEALTH ID</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="patient@lifetrack.health or LK-HLT-..."
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <button type="submit" className="submit-btn" style={{ marginTop: '12px' }}>
-                  Send Recovery Link
-                </button>
-              </form>
-            )}
-
-            {/* Sign Up Modal */}
-            {modalType === "signup" && (
-              <form onSubmit={handleSignUpSubmit} className="auth-form">
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-soft)', marginBottom: '4px' }}>
-                  Register for a lifelong digital National Health ID to centralize your medical history.
-                </p>
-                <div className="form-group">
-                  <label className="form-label">FULL NAME</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="e.g. Kavinda Perera"
-                    value={signupForm.fullName}
-                    onChange={(e) => setSignupForm({ ...signupForm, fullName: e.target.value })}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">NIC / PASSPORT NUMBER</label>
-                  <input
-                    type="text"
-                    className="form-input mono-input"
-                    placeholder="199834201920 or 982341234V"
-                    value={signupForm.nicNumber}
-                    onChange={(e) => setSignupForm({ ...signupForm, nicNumber: e.target.value })}
-                    required
-                  />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div className="form-group">
-                    <label className="form-label">PHONE</label>
-                    <input
-                      type="tel"
-                      className="form-input"
-                      placeholder="+94 77 123 4567"
-                      value={signupForm.phone}
-                      onChange={(e) => setSignupForm({ ...signupForm, phone: e.target.value })}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">BLOOD GROUP</label>
-                    <select
-                      className="form-input"
-                      value={signupForm.bloodGroup}
-                      onChange={(e) => setSignupForm({ ...signupForm, bloodGroup: e.target.value })}
-                    >
-                      <option value="O+">O Rh positive (O+)</option>
-                      <option value="A+">A Rh positive (A+)</option>
-                      <option value="B+">B Rh positive (B+)</option>
-                      <option value="AB+">AB Rh positive (AB+)</option>
-                      <option value="O-">O Rh negative (O-)</option>
-                    </select>
-                  </div>
-                </div>
-                <button type="submit" className="submit-btn" style={{ marginTop: '12px' }}>
-                  Generate National Health ID
-                </button>
-              </form>
-            )}
-
-            {/* Google OAuth Modal */}
-            {modalType === "google" && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-soft)' }}>
-                  Choose an account to continue to <strong>LifeTrack Health Portal</strong>:
-                </p>
-                <div
-                  onClick={() => handleGoogleSignIn("kavinda.health@gmail.com")}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '12px 16px',
-                    borderRadius: '12px',
-                    border: '1px solid var(--line)',
-                    cursor: 'pointer',
-                    background: '#F8FCFD'
-                  }}
-                >
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#4A93A0', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-                    K
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: '14px' }}>Kavinda Perera</div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink-faint)' }}>kavinda.health@gmail.com</div>
-                  </div>
+            ) : (
+              /* REGISTER FORM MODE */
+              <div className="auth-card-body">
+                <div className="card-header-group">
+                  <h2 className="card-heading">
+                    Create Health ID <UserPlusIcon className="heading-sparkle" />
+                  </h2>
+                  <p className="card-subheading">
+                    Register for a lifelong digital profile to centralize your health records.
+                  </p>
                 </div>
 
-                <div
-                  onClick={() => handleGoogleSignIn("dr.sarah.alwis@hospital.org")}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    padding: '12px 16px',
-                    borderRadius: '12px',
-                    border: '1px solid var(--line)',
-                    cursor: 'pointer',
-                    background: '#F8FCFD'
-                  }}
-                >
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#6FB8C6', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-                    S
+                {/* Register Form */}
+                <form className="auth-form-dark" onSubmit={handleSignUpSubmit}>
+                  {/* Full Name */}
+                  <div className="form-field">
+                    <label className="field-label">FULL NAME</label>
+                    <div className="glass-input-wrapper">
+                      <span className="input-left-icon">
+                        <UserIcon />
+                      </span>
+                      <input
+                        type="text"
+                        className="glass-input"
+                        placeholder="e.g. Kavinda Perera"
+                        value={signupForm.fullName}
+                        onChange={(e) => setSignupForm({ ...signupForm, fullName: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: '14px' }}>Dr. Sarah Alwis</div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink-faint)' }}>dr.sarah.alwis@hospital.org</div>
+
+                  {/* NIC Number */}
+                  <div className="form-field">
+                    <label className="field-label">NIC / PASSPORT NUMBER</label>
+                    <div className="glass-input-wrapper">
+                      <span className="input-left-icon">
+                        <CreditCardIcon />
+                      </span>
+                      <input
+                        type="text"
+                        className="glass-input mono-text"
+                        placeholder="199834201920 or 982341234V"
+                        value={signupForm.nicNumber}
+                        onChange={(e) => setSignupForm({ ...signupForm, nicNumber: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
+
+                  {/* Grid row for phone and blood group */}
+                  <div className="field-row-grid">
+                    <div className="form-field">
+                      <label className="field-label">PHONE</label>
+                      <div className="glass-input-wrapper">
+                        <span className="input-left-icon">
+                          <PhoneIcon />
+                        </span>
+                        <input
+                          type="tel"
+                          className="glass-input"
+                          placeholder="+94 77 123 4567"
+                          value={signupForm.phone}
+                          onChange={(e) => setSignupForm({ ...signupForm, phone: e.target.value })}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-field">
+                      <label className="field-label">BLOOD GROUP</label>
+                      <div className="glass-input-wrapper">
+                        <span className="input-left-icon">
+                          <HeartPulseIcon />
+                        </span>
+                        <select
+                          className="glass-input glass-select"
+                          value={signupForm.bloodGroup}
+                          onChange={(e) => setSignupForm({ ...signupForm, bloodGroup: e.target.value })}
+                        >
+                          <option value="O+">O+ (Positive)</option>
+                          <option value="A+">A+ (Positive)</option>
+                          <option value="B+">B+ (Positive)</option>
+                          <option value="AB+">AB+ (Positive)</option>
+                          <option value="O-">O- (Negative)</option>
+                          <option value="A-">A- (Negative)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Submit Registration Button */}
+                  <button type="submit" className="glass-submit-btn" style={{ marginTop: '12px' }}>
+                    <span>Create Health ID</span>
+                    <ArrowRightIcon />
+                  </button>
+                </form>
+
+                {/* Toggle Mode Footer */}
+                <div className="card-footer-switch" style={{ marginTop: '20px' }}>
+                  Already have an account?{" "}
+                  <button
+                    type="button"
+                    className="switch-mode-link"
+                    onClick={() => setAuthMode("login")}
+                  >
+                    Sign in
+                  </button>
                 </div>
               </div>
             )}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
