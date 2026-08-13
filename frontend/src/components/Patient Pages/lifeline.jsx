@@ -99,6 +99,6 @@ export function Lifeline() {
 }
 
 // Default export Patient wrapper rendering Navbar
-export default function Patient({ onLogout }) {
-    return <Navbar onLogout={onLogout} />;
+export default function Patient({ onLogout, onGoHome }) {
+    return <Navbar onLogout={onLogout} onGoHome={onGoHome} />;
 }
