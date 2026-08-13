@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Sidebar from './siddebar';
 import '../styles/docDashboard.css';
 
-export default function DoctorDashboard({ onLogout }) {
+export default function DoctorDashboard({ onLogout, onGoHome }) {
     const [activeTab, setActiveTab] = useState('dashboard');
     const [showAccessModal, setShowAccessModal] = useState(false);
     const [newHealthId, setNewHealthId] = useState('');
@@ -85,17 +85,28 @@ export default function DoctorDashboard({ onLogout }) {
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
                 onLogout={onLogout}
+                onGoHome={onGoHome}
             />
 
             {/* Main Content Area */}
             <main className="doc-main">
                 {/* Top Header */}
                 <header className="doc-header" style={{ fontFamily: 'IBM Plex Sans', fontStyle: 'sans-serif' }}>
-                    <div>
-                        <h1 className="doc-header-title">Good afternoon, Dr. Perera</h1>
-                        <p className="doc-header-subtitle">
-                            Tuesday, 11 August 2026 · Base Hospital, Negombo
-                        </p>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                        <div>
+                            <h1 className="doc-header-title">Good afternoon, Dr. Perera</h1>
+                            <p className="doc-header-subtitle">SLMC 34521 • Colombo National Hospital - ER Triage</p>
+                        </div>
+                        {onGoHome && (
+                            <button
+                                type="button"
+                                className="doc-home-btn"
+                                onClick={onGoHome}
+                                style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #0F6292', background: 'transparent', color: '#0F6292', fontWeight: 600, cursor: 'pointer' }}
+                            >
+                                &larr; Back to Home
+                            </button>
+                        )}
                     </div>
                     <button
                         className="doc-btn-primary"
