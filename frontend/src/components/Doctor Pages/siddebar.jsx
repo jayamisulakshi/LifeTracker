@@ -37,7 +37,7 @@ const AccessLogIcon = () => (
     </svg>
 );
 
-export default function Sidebar({ activeTab = 'dashboard', onTabChange, onLogout }) {
+export default function Sidebar({ activeTab = 'dashboard', onTabChange, onLogout, onGoHome }) {
     const navItems = [
         { id: 'dashboard', label: 'Dashboard', icon: <DashboardIcon /> },
         { id: 'patientAccess', label: 'Patient access', icon: <PatientAccessIcon /> },
@@ -49,7 +49,12 @@ export default function Sidebar({ activeTab = 'dashboard', onTabChange, onLogout
         <aside className="doc-sidebar">
             <div>
                 {/* Brand Section */}
-                <div className="doc-sidebar-brand">
+                <div
+                    className="doc-sidebar-brand"
+                    onClick={() => onGoHome && onGoHome()}
+                    style={{ cursor: 'pointer' }}
+                    title="Go to Homepage"
+                >
                     <div className="doc-brand-logo">
                         <img src={logo} alt="" />
                     </div>
