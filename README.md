@@ -1,96 +1,35 @@
 # LifeTrack — Lifelong Digital Health Record System
 
-> **One person → One lifelong digital health profile → Complete health history throughout life.**
+> 📋 **Submission Scope Notice**: This `README.md` document applies to both **Software Code Submissions** and **Firmware/Hardware Code Submissions**. It is included in both the GitHub repository root and the Zipped Code submission package.
 
-LifeTrack is a patient-centered lifelong digital health record system tailored for Sri Lanka. It unifies scattered medical history—from child health growth cards (*baby cards*) to adult chronic conditions, lab reports, prescriptions, doctor consent control, and 24/7 emergency QR access—into a single secure digital profile.
+---
+
+## 📌 Project Overview
+
+**LifeTrack** is a patient-centered lifelong digital health record system designed for the Sri Lankan healthcare ecosystem.
+It extends Sri Lanka's existing Child Health Development Record (*baby card*) into a continuous, lifetime digital health history (childhood, adult, elderly)—unifying scattered medical timelines, vaccination histories, chronic conditions, lab reports, doctor access consent management, and 24/7 emergency QR access into a single secure profile.
+
+> **Core Principle**: *One person → One lifelong digital health profile → Complete health history throughout life.*
 
 ---
 
 ## 🛠 Tech Stack Used
 
-* **Frontend**: React 19 (Vite), Modern Glassmorphic Vanilla CSS, SVG Icon System
-* **Backend API**: Node.js with Express.js, CORS, Morgan, Dotenv
-* **HTTP Client**: Axios / Fetch API (`http://localhost:5000` ↔ `http://localhost:5173`)
-* **State & Data Management**: React Hooks (`useState`, `useEffect`), Web LocalStorage
-* **Design & Typography**: Inter, Outfit Google Fonts, Custom Responsive CSS Design Tokens
-
----
-
-## 🚀 Scope Delivered
-
-### 🟢 Fully Implemented Features
-* **Landing Page & Product Showcase**: Interactive landing page highlighting Sri Lanka healthcare integration, patient consent principles, and features ([frontend/src/components/Landing.jsx](frontend/src/components/Landing.jsx)).
-* **Role-Based Authentication Portal**: Login & portal switcher supporting **Patient**, **Doctor**, and **Emergency Access** roles ([frontend/src/App.jsx](frontend/src/App.jsx)).
-* **Patient Lifeline & Timeline Dashboard**: Interactive patient overview displaying chronic conditions, allergies, vaccination status, and personal health metrics ([frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx)).
-* **24/7 Emergency Access Card & QR View**: Instant emergency view rendering critical health details (blood group, life-threatening allergies, emergency contacts) without requiring login ([frontend/src/components/emergency.jsx](frontend/src/components/emergency.jsx), [frontend/src/components/Patient Pages/emergencyContact.jsx](frontend/src/components/Patient%20Pages/emergencyContact.jsx)).
-* **Secure Document Vault UI**: Categorized storage viewer for lab reports, radiology scans, and prescriptions with category filter tabs ([frontend/src/components/Patient Pages/document.jsx](frontend/src/components/Patient%20Pages/document.jsx)).
-* **Doctor Consultation & Patient Search Dashboard**: Dedicated clinical interface for doctors to lookup authorized patient records, view medical timelines, add consultation notes, and review access logs ([frontend/src/components/Doctor Pages/doctorDashboard.jsx](frontend/src/components/Doctor%20Pages/doctorDashboard.jsx)).
-* **Consent & Access Audit Logs**: Activity log tracking doctor visits, authorized requests, and granted access history ([frontend/src/components/Patient Pages/recentAccess.jsx](frontend/src/components/Patient%20Pages/recentAccess.jsx)).
-* **Express Backend Service**: Node.js API server handling health status check endpoints and API data delivery ([backend/server.js](backend/server.js)).
-
-### 🟡 Partially Implemented Features
-* **Patient-Doctor Consent OTP Workflow**: Doctor dashboard contains complete UI for requesting patient OTP authorization; OTP verification logic is currently simulated via mock token verification ([frontend/src/components/Doctor Pages/doctorDashboard.jsx](frontend/src/components/Doctor%20Pages/doctorDashboard.jsx)).
-* **Medical Document Upload**: UI upload workflow is complete; documents are added to local component state during the active session rather than stored on persistent cloud storage ([frontend/src/components/Patient Pages/document.jsx](frontend/src/components/Patient%20Pages/document.jsx)).
-
-### 🔴 Not Implemented (By Choice / Future Roadmap)
-* **Production Database (MySQL)**: *Reason*: Deferred to maintain rapid client-side prototyping and fast setup during evaluation.
-* **Cloud Storage (AWS S3 / Firebase)**: *Reason*: Deferred; local browser storage is used for prototype demonstration.
-* **Native Mobile Application (Flutter)**: *Reason*: Focus was prioritized on delivering a comprehensive, responsive web application first.
-* **SMS Gateway Integration**: *Reason*: SMS-based OTP sending is simulated on the frontend to avoid external gateway dependencies during judging.
-
----
-
-## 📐 Architecture & System Overview
-
-```mermaid
-graph TD
-    User[User / Doctor / First Responder] -->|Browser Access| ReactFE[React Frontend - Vite :5173]
-    
-    subgraph Frontend Architecture
-        ReactFE --> Landing[Landing Page]
-        ReactFE --> AuthPortal[Role Auth Switcher]
-        AuthPortal --> PatientDashboard[Patient Lifeline & Vault]
-        AuthPortal --> DoctorPortal[Doctor Dashboard & Patient Search]
-        AuthPortal --> EmergencyView[24/7 Emergency QR Access]
-    end
-
-    subgraph Backend API
-        ReactFE -->|REST HTTP / CORS| ExpressBE[Node.js Express Server :5000]
-        ExpressBE --> HealthAPI[/api/health]
-        ExpressBE --> DataAPI[/api/data]
-    end
-
-    subgraph Client State & Storage
-        PatientDashboard --> LocalState[React State & LocalStorage]
-        DoctorPortal --> LocalState
-    end
-```
-
-### System Pipeline Explanation
-1. **Frontend Layer**: Built as a SPA using React 19 and Vite. The user selects a portal (Patient, Doctor, Emergency) or navigates the landing page.
-2. **Backend API Layer**: An Express.js backend on port `5000` provides RESTful API endpoints for system health monitoring and data services.
-3. **Emergency Isolation**: The Emergency QR view bypasses password checks to render *only* user-authorized emergency data (blood group, severe allergies, emergency contact phone numbers), ensuring critical safety in accidents without exposing full medical files.
-
----
-
-## 💡 Technical Challenges & Creative Solutions
-
-1. **Challenge 1: Zero-Password Emergency Access vs. Data Privacy**
-   * *Solution*: Created a lightweight, isolated Emergency Card Component ([frontend/src/components/emergency.jsx](frontend/src/components/emergency.jsx)) that extracts only pre-approved critical safety fields (blood group, allergies, emergency contacts) while strictly blocking access to clinical notes and private documents.
-2. **Challenge 2: Seamless Multi-Role Portal Switching**
-   * *Solution*: Implemented centralized role-based authentication routing in [frontend/src/App.jsx](frontend/src/App.jsx) with state persistence and role-specific credential defaults, allowing effortless switching between Patient and Doctor views.
-3. **Challenge 3: High-Density Health Timeline & Document Visual Hierarchy**
-   * *Solution*: Designed a custom glassmorphism visual hierarchy ([frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx)) with distinct high-contrast alerts for life-threatening allergies, ensuring doctors and patients can quickly read critical data.
+* **Frontend Framework**: React 19 (`^19.2.8`), Vite 8 (`^8.2.0`), JavaScript (ES Modules)
+* **Styling & UI Architecture**: Vanilla CSS3 (Custom CSS design tokens, modern glassmorphism, responsive grid & flexbox)
+* **Typography & Graphics**: Google Fonts (Inter, Outfit), Custom SVG Icon System
+* **State & Data Management**: React Hooks (`useState`, `useEffect`), Browser LocalStorage for persistent demo state
+* **Code Quality & Tooling**: Oxlint (`^1.75.0`), Node.js (v18+)
 
 ---
 
 ## 📦 Deployment & Setup Details
 
 ### Prerequisites
-* **Node.js** (v18.x or higher)
-* **npm** (v9.x or higher)
+* **Node.js**: `v18.x` or higher
+* **npm**: `v9.x` or higher
 
-### Local Setup Instructions
+### Local Development Setup
 
 1. **Clone the Repository**
    ```bash
@@ -98,32 +37,115 @@ graph TD
    cd LifeTracker
    ```
 
-2. **Start Backend Server**
-   ```bash
-   cd backend
-   npm install
-   npm run dev
-   ```
-   *Backend runs on:* `http://localhost:5000`
-
-3. **Start Frontend Web App (In a new terminal window)**
+2. **Install Dependencies**
    ```bash
    cd frontend
    npm install
+   ```
+
+3. **Start Local Development Server**
+   ```bash
    npm run dev
    ```
-   *Frontend runs on:* `http://localhost:5173`
+   *The web app will launch at:* `http://localhost:5173`
+
+### Production Build & Local Preview
+To compile and preview the production bundle:
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 📐 Architecture & System Overview
+
+### System Architecture Diagram
+
+![System Architecture Diagram](docs/architecture.png)
+
+### System Workflow Explanation
+1. **Patient Ownership**: Patients maintain complete ownership of their lifelong health timeline, document vault, and access permissions.
+2. **Time-Limited Doctor Authorization**: Healthcare providers request access via temporary authorization tokens; access automatically expires to protect patient privacy.
+3. **24/7 Emergency Mode**: First responders scan the patient's Emergency QR code to immediately view pre-selected life-saving data (blood group, critical allergies, emergency contacts) without requiring password login.
+
+### Hardware / IoT & Sensor Data Integration (Hardware Simulation Note)
+* **Current Software Implementation**: LifeTrack operates as a digital health record software system focused on longitudinal clinical records, consent management, and emergency profiles.
+* **IoT & Wearable Sensor Architecture (Future / Integration Readiness)**:
+  * **Acquisition Protocol**: If integrating physical hardware sensors (e.g., IoT pulse oximeters, wearable ECG monitors, smart blood pressure cuffs), real-time sensor data would be transmitted via **Bluetooth Low Energy (BLE)** or **MQTT over TLS** to the REST API.
+  * **Expected Data Format**: Structured JSON payload containing device ID, telemetry metrics, and timestamp:
+    ```json
+    {
+      "patientId": "LK-892401",
+      "timestamp": "2026-08-13T19:18:00Z",
+      "vitals": {
+        "heartRateBpm": 72,
+        "spo2Percent": 98,
+        "bloodPressure": "120/80"
+      }
+    }
+    ```
+  * **Code Injection Point**: In the software pipeline, simulated sensor inputs are injected directly into the Patient Lifeline timeline state ([frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx)) under the Vitals monitoring view.
+
+---
+
+## 💡 Technical Challenges & Creative Solutions
+
+1. **Zero-Password Emergency Access vs. Strict Data Privacy**
+   * *Challenge*: First responders in emergency situations require immediate access to vital health details without passwords, but private clinical records must remain strictly confidential.
+   * *Creative Solution*: Implemented a dedicated Emergency Access component ([frontend/src/components/emergency.jsx](frontend/src/components/emergency.jsx)) and contact viewer ([frontend/src/components/Patient Pages/emergencyContact.jsx](frontend/src/components/Patient%20Pages/emergencyContact.jsx)) that extracts *only* patient-authorized safety fields (blood group, life-threatening allergies, emergency contacts) while completely isolating full clinical documents.
+
+2. **Seamless Multi-Role Portal Routing & State Switching**
+   * *Challenge*: Demonstrating and testing multi-role workflows (Patient, Doctor, Emergency Responder) smoothly within a single client application session without authentication friction.
+   * *Creative Solution*: Engineered centralized role routing in [frontend/src/App.jsx](frontend/src/App.jsx) with state persistence and role-specific credential defaults, allowing instant role toggling during live evaluations.
+
+3. **High-Density Clinical Timeline & Allergy Visual Hierarchy**
+   * *Challenge*: Presenting dense health histories spanning vaccinations, chronic conditions, and lab reports without visual clutter or missing critical safety alerts.
+   * *Creative Solution*: Developed a custom glassmorphism design system in [frontend/src/components/styles/navbar.css](frontend/src/components/styles/navbar.css) with high-contrast visual alert hierarchy in [frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx), instantly surfacing severe medical warnings.
+
+4. **Time-Limited Doctor Access Control & Consent Audit Logging**
+   * *Challenge*: Preventing unauthorized doctor access while maintaining rapid clinical consultation workflows.
+   * *Creative Solution*: Built a time-limited authorization workflow within [frontend/src/components/Doctor Pages/doctorDashboard.jsx](frontend/src/components/Doctor%20Pages/doctorDashboard.jsx) paired with explicit access logging in [frontend/src/components/Patient Pages/recentAccess.jsx](frontend/src/components/Patient%20Pages/recentAccess.jsx) to audit provider requests and access durations.
+
+---
+
+## 🚀 Scope Delivered
+
+### 🟢 Fully Implemented Features
+* **Landing Page & Product Showcase**: Interactive showcase highlighting Sri Lanka health system integration, patient consent values, and platform capabilities ([frontend/src/components/Landing.jsx](frontend/src/components/Landing.jsx)).
+* **Multi-Role Authentication Portal**: Role navigation switcher supporting Patient, Doctor, and Emergency access perspectives ([frontend/src/App.jsx](frontend/src/App.jsx)).
+* **Patient Lifeline & Health Timeline**: Comprehensive patient dashboard detailing chronic conditions, vaccinations, lab trends, and personal health metrics ([frontend/src/components/Patient Pages/lifeline.jsx](frontend/src/components/Patient%20Pages/lifeline.jsx)).
+* **24/7 Emergency QR Card View**: Standalone emergency card exposing critical safety data (blood group, severe allergies, emergency contacts) without login ([frontend/src/components/emergency.jsx](frontend/src/components/emergency.jsx), [frontend/src/components/Patient Pages/emergencyContact.jsx](frontend/src/components/Patient%20Pages/emergencyContact.jsx)).
+* **Secure Document Vault UI**: Categorized storage viewer for lab reports, prescriptions, and radiology scans with category filters ([frontend/src/components/Patient Pages/document.jsx](frontend/src/components/Patient%20Pages/document.jsx)).
+* **Doctor Consultation & Record Search Dashboard**: Clinical interface enabling doctors to lookup authorized patient records, review medical histories, and submit consultation notes ([frontend/src/components/Doctor Pages/doctorDashboard.jsx](frontend/src/components/Doctor%20Pages/doctorDashboard.jsx)).
+* **Consent & Access Audit Logging**: Activity log tracking doctor access requests, granted permissions, and visit history ([frontend/src/components/Patient Pages/recentAccess.jsx](frontend/src/components/Patient%20Pages/recentAccess.jsx)).
+* **Responsive Navigation & Layout System**: Adaptive navigation bar and component sidebar ([frontend/src/components/navbar.jsx](frontend/src/components/navbar.jsx), [frontend/src/components/Doctor Pages/siddebar.jsx](frontend/src/components/Doctor%20Pages/siddebar.jsx)).
+
+### 🟡 Partially Implemented Features
+* **Patient-Doctor Consent OTP Verification**: Doctor dashboard UI includes the complete authorization request flow; OTP verification logic is currently simulated via mock token verification ([frontend/src/components/Doctor Pages/doctorDashboard.jsx](frontend/src/components/Doctor%20Pages/doctorDashboard.jsx)).
+* **Medical Document Upload & Storage**: Document upload UI flow is fully functional; newly uploaded files persist in active browser component state during the session rather than cloud storage ([frontend/src/components/Patient Pages/document.jsx](frontend/src/components/Patient%20Pages/document.jsx)).
+
+### 🔴 Not Implemented by Choice
+* **Production Database (MySQL)**: *Reason*: Deferred to maintain zero-dependency, instant client-side setup and fast evaluation during judging.
+* **Cloud Object Storage (AWS S3 / Firebase)**: *Reason*: Deferred in favor of browser state storage during the prototype submission phase.
+* **Native Mobile Application (Flutter)**: *Reason*: Strategic development focus was prioritized on delivering a complete responsive web application first.
+* **SMS Gateway Integration**: *Reason*: OTP transmission is simulated client-side to prevent network rate-limiting and gateway setup issues during review.
+
+### 🔀 Deliberate Deviations from Original Proposal
+* **Direct Emergency Access Route**: *Reason*: Added a standalone direct emergency access route accessible without credentials to enable instant first-responder QR code scanning.
+* **Child Health Record Integration Tab**: *Reason*: Enhanced the patient dashboard with a dedicated Sri Lanka Child Health Development Record (*baby card*) bridge section to explicitly connect early childhood health data to the adult timeline.
 
 ---
 
 ## ⚠️ Anything Else Judges Should Note (Known Limitations & Setup Quirks)
 
-* **Dual-Terminal Running**: The frontend and backend must be started in separate terminal windows.
-* **Simulated OTP Verification**: When testing doctor access request flows, OTP verification is simulated in the browser UI without real SMS network integration.
-* **Session Persistence**: Uploaded documents and newly added records persist in active React state and local storage during your browsing session.
+* **Single Setup Command**: Running `npm run dev` inside `frontend/` starts the complete single-page web application.
+* **Simulated Authorization Flow**: When testing doctor access requests, enter any 4-digit verification code in the prompt dialog to complete simulated verification.
+* **Session Persistence**: Uploaded documents and updated records persist in active React state and browser LocalStorage during your evaluation session.
+* **Data Privacy Alignment**: Developed in accordance with Sri Lanka Personal Data Protection Act (PDPA) No. 9 of 2022 principles regarding explicit data subject consent and minimal emergency disclosure.
 
 ---
 
 ## 🎬 Video Submission Link
 
-* **Project Demo Video**: `[Insert Video Submission Link Here]`
+* **Project Demonstration Video**: `[Insert Video Submission Link Here]`
