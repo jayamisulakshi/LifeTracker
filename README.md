@@ -116,14 +116,6 @@ graph TD
 
 ---
 
-## ⚠️ Anything Else Judges Should Note (Known Limitations & Setup Quirks)
-
-* **Dual-Terminal Running**: The frontend and backend must be started in separate terminal windows.
-* **Simulated OTP Verification**: When testing doctor access request flows, OTP verification is simulated in the browser UI without real SMS network integration.
-* **Session Persistence**: Uploaded documents and newly added records persist in active React state and local storage during your browsing session.
-
----
-
 ## 🎬 Video Submission Link
 
 * **Project Demo Video**: `[Insert Video Submission Link Here]`
